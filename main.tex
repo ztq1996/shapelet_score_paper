@@ -823,21 +823,24 @@ The score varies strongly and coherently from night to night. Pooling all bands,
 fraction of PSFs in the HIGH or VERY HIGH tiers has a median over nights of $2.2\%$, but a
 $10$th-to-$90$th percentile range of $0.0\%$ to $15.6\%$. The worst night, 2026 March 13,
 has $28.9\%$ of its PSFs above the HIGH threshold, a factor of $13.1$ above the median night,
-while several nights have none at all. This dynamic range is what makes the score
-useful operationally: a bad night is unmistakable.
+while several nights have none at all. This shows that the shapelet score has a high
+dynamic range from night to night.
 
-The structure is also coherent on longer timescales. Averaging the HIGH-plus-VERY-HIGH
-fraction by month, we find $12.6\%$ in 2025 April, at the very start of LSSTCam
-commissioning, falling to $0.5\%$ in 2025 October, rising again to $9.0$--$9.5\%$ through
-2026 January to March, and falling to $3.3\%$ in 2026 April and to $1.2\%$, $0.9\%$ and
-$0.5\%$ in May, June and July, the last weeks before the 2026 shutdown. We make no attempt
-to attribute these episodes to specific engineering interventions, and have deliberately
-not
-cross-referenced the observatory's maintenance logs. What Figure~\ref{fig:nightly}
-establishes is that the score responds on the timescales on which the optical system
-actually changes, and with enough contrast to separate good periods from bad ones by eye. We
-note that these figures pool all six bands, so part of the night-to-night variation reflects
-which filters were used.
+The structure is also coherent on longer timescales. Averaged over nights, the
+HIGH-plus-VERY-HIGH fraction is $5.3\%$ over the $127$ DP2 nights and $4.7\%$ over the
+$116$ post-DP2 nights, so the two epochs are comparable when each is taken as a whole. The
+post-DP2 epoch is not homogeneous, however. Splitting it at 2026 April 15, the average
+falls from $7.8\%$ over the $62$ nights from January to mid-April to $1.2\%$ over the $54$
+nights that follow, and the median night falls from $6.0\%$ to $0.4\%$. We therefore find
+a large improvement in image quality, as measured by the shapelet score, after the middle
+of 2026 April, by a factor of $6.5$ in the average fraction of PSFs above the HIGH
+threshold. We note that the transition takes place over the first half of April rather
+than on a single night. We make no attempt to attribute these episodes to specific
+engineering interventions, and have deliberately not cross-referenced the observatory's
+maintenance logs. What Figure~\ref{fig:nightly} establishes is that the score responds on
+the timescales on which the optical system actually changes, and with enough contrast to
+separate good periods from bad ones by eye. We note that these figures pool all six bands,
+so part of the night-to-night variation reflects which filters were used.
 
 \begin{figure}[htbp]
 \begin{center}
@@ -873,21 +876,21 @@ Note that the vertical axis stops at $0.7$, and that all six bands are pooled.}
 \subsection{Shapelet score versus moment score}
 \label{results:score_comparison}
 
-As set out in Section~\ref{method:moment_score}, the two scores share no machinery, so their
-agreement is a genuine test. We match them per (visit, raft, band)
-over the DP2 epoch, for which the per-raft moment catalog is available, taking the median
-shapelet score of the PSFs in each raft. This yields $607{,}948$ matched measurements, shown
-in Figure~\ref{fig:comparison}.
+The shapelet score and the moment score are two independent measures of the
+non-Gaussianity of the PSF, so it is useful to compare them and check whether they reveal
+the same features of the PSF. We match them per (visit, raft, band) over the DP2 epoch,
+for which the per-raft moment catalog is available, taking the median shapelet score of
+the PSFs in each raft. This yields $607{,}948$ matched measurements, shown in
+Figure~\ref{fig:comparison}.
 
 We find that the two scores are strongly correlated, with a Spearman rank correlation of
 $\rho_{\rm s} = +0.923$ over the full matched sample, consistent across bands and ranging
-only from $+0.908$ in $r$ to $+0.936$ in $u$ (Table~\ref{tab:rho}). The relation is close to
-a power law over three decades, $\smom \propto \sshape^{\alpha}$ with $\alpha = 0.95$ and a
-scatter of $0.24$ dex, that is, very nearly proportional, with
-$\smom \approx 3.2\,\sshape$. As the right panel of Figure~\ref{fig:comparison} shows, the
-median relation is essentially identical in all six bands. This band-independence is a
-useful practical property: a single threshold in either score means the same thing
-regardless of filter.
+only from $+0.908$ in $r$ to $+0.936$ in $u$. The relation is close to a power law over
+three decades, $\smom \propto \sshape^{\alpha}$ with $\alpha = 0.95$ and a scatter of
+$0.24$ dex, that is, very nearly proportional, with $\smom \approx 3.2\,\sshape$. As the
+right panel of Figure~\ref{fig:comparison} shows, the median relation is essentially
+identical in all six bands. This band-independence is a useful practical property: a
+single threshold in either score means the same thing regardless of filter.
 
 A restricted score built only from the $n = 3$ modes, the closest shapelet analogue of the
 third-order moment score, raises the agreement only slightly, to $\rho_{\rm s} = +0.933$;
@@ -899,21 +902,6 @@ The two scores are therefore close to interchangeable as rank-orderings of PSF a
 practice the moment score is cheaper, since the pipeline already computes the moments for
 every star, while the shapelet score is better behaved for strongly aberrated PSFs and
 provides the full coefficient vector for diagnostics.
-
-\begin{table}[htbp]
-\caption{Spearman rank correlation $\rho_{\rm s}$ between the shapelet score and the moment
-score, per band, over the DP2 epoch, matched per (visit, raft).}
-\label{tab:rho}
-\begin{center}
-\begin{tabular}{lcccccc}
-\toprule
-Band & $u$ & $g$ & $r$ & $i$ & $z$ & $y$ \\
-\midrule
-$\rho_{\rm s}$ & $+0.936$ & $+0.919$ & $+0.908$ & $+0.930$ & $+0.912$ & $+0.932$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-\end{table}
 
 \begin{figure}[htbp]
 \begin{center}
