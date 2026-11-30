@@ -294,10 +294,13 @@ to our visits by \texttt{visit\_id}.
 
 \textbf{Wavefront Zernikes.} The Rubin AOS estimates the wavefront by curvature sensing on
 the four corner wavefront sensors \cite{Xin2015}. From the \texttt{ccdvisit1\_quicklook}
-table we retrieve the annular Zernike coefficients $z_4$ through $z_{11}$ at each corner in
-the Noll ordering \cite{Noll1976}, covering defocus, astigmatism, coma, trefoil and
-spherical, and form the peak-to-peak spread $\max_j z_i^{(j)} - \min_j z_i^{(j)}$ over the
-four corner positions $j$ as a proxy for the aberration gradient across the field.
+table we retrieve the annular Zernike coefficients $z_4$ through $z_{11}$ at each corner
+in the Noll ordering \cite{Noll1976}, covering defocus, astigmatism, coma, trefoil and
+spherical. From these we form two per-visit quantities for each mode: the peak-to-peak
+spread $\max_j z_i^{(j)} - \min_j z_i^{(j)}$ over the four corner positions $j$, as a
+proxy for the aberration gradient across the field, and the magnitude $\langle |z_i^{(j)}|
+\rangle_j$ averaged over the four corners, as a measure of how large the aberration is.
+Both are used in Section~\ref{results:optics}.
 
 \textbf{Delivered image quality.} We use \texttt{aos\_fwhm}, the AOS estimate of the
 delivered FWHM, and \texttt{donut\_blur\_fwhm}, the FWHM contribution inferred from the
@@ -693,66 +696,117 @@ $|\rho_{\rm s}| = 0.25$, and marked ``no appr.\ corr.'' otherwise.}
 The strongest test of whether the shapelet score measures optical aberration is to compare
 it against an independent optical measurement. The four corner wavefront sensors provide
 exactly that, estimating $z_4$--$z_{11}$ from curvature sensing and using neither the
-science pixels nor any part of our analysis.
+science pixels nor any part of our analysis. We use them in two ways. The \emph{field
+spread} of a mode, the peak-to-peak spread of the signed coefficient across the four
+corners, measures how strongly that aberration varies over the focal plane; the
+\emph{magnitude}, the mean of $|z_i|$ over the four corners, measures simply how large it
+is. For the aberrations that have two components, astigmatism ($z_5, z_6$), coma ($z_7,
+z_8$) and trefoil ($z_9, z_{10}$), we combine the two components in quadrature, so that
+every quantity we quote is independent of the orientation of the aberration on the sky.
 
-Figure~\ref{fig:zernike} shows how the visit-median score responds to each of these eight
-field spreads, and the ordering follows the prediction of the mode selection remarkably
-closely. Between the lowest and the highest quintile of field spread, the median shapelet
-score rises by a factor of $2.35$ for $z_8$ and $2.05$ for $z_7$, by $1.53$ and $1.40$ for
-$z_{10}$ and $z_9$, and by only $1.10$ for $z_5$. The same ordering appears in the rank
-correlations in the left panel, where the two coma modes are the only ones to reach
-$\rho_{\rm s} \simeq +0.17$ and $+0.20$.
+In Figure~\ref{fig:zernike} we show the Spearman rank correlation between the visit-median
+score and each of these quantities, for the DP2 epoch. The two uses of the same
+measurement pick out different aberrations. For the field spread, coma leads at $\rho_{\rm
+s} = +0.224$ and trefoil follows at $+0.129$, while the even-$m$ aberrations sit between
+$+0.063$ and $+0.076$. The median score rises by a factor $2.62$ between the lowest and
+the highest quintile of the coma spread and by $1.72$ for trefoil, against $1.32$, $1.38$
+and $1.35$ for astigmatism, spherical and defocus. This is the direction we would expect
+if the score responds to asymmetric aberration. We note that the separation is not clean
+mode by mode: before the two components are combined, the astigmatism component $z_6$
+reaches $+0.092$, above either trefoil component, and we have no explanation for the
+difference between $z_5$ and $z_6$. The corner sensors also sample the wavefront at only
+four field positions, all outside the science rafts on which the score is measured, so the
+four-point spread is a crude proxy for the true field dependence and we expect it to
+dilute these correlations substantially.
 
-The two coma modes lead this ordering and the trefoil modes follow, which is the direction
-we would expect if the score responds to asymmetric aberration. We do not read more into
-the ordering than that. The separation between odd-$m$ and even-$m$ modes is not clean, the
-astigmatism mode $z_6$ giving a ratio of $1.42$, comparable to the trefoil modes, and we
-have no explanation for the difference between $z_5$ and $z_6$. The corner sensors also
-sample the wavefront at only four field positions, all outside the science rafts on which
-the score is measured, so the four-point spread is a crude proxy for the true field
-dependence and we expect it to dilute the correlations substantially.
+Taken as magnitudes the ordering changes completely, and defocus dominates: $\rho_{\rm s}
+= +0.357$ for $|z_4|$, against $+0.188$ for trefoil, $+0.152$ for astigmatism, $+0.090$
+for spherical and $+0.062$ for coma. Between the lowest and the highest quintile of
+$|z_4|$ the median score rises by a factor $4.17$, from $2.5 \times 10^{-4}$ to $1.0
+\times 10^{-3}$, which carries it from the middle of the LOW tier across the MEDIUM
+boundary. Coma is the strongest aberration in field spread and the weakest in magnitude,
+which we read as a sensible result rather than a contradiction: what makes a PSF visibly
+asymmetric is that coma \emph{varies} across the field, not the mean level of coma at the
+four corners. We also find that using magnitudes does not help in general, even though the
+aberrations are measured together: the total wavefront magnitude over all eight modes
+gives $+0.324$, below $|z_4|$ alone, and $+0.167$ once defocus is excluded from it. The
+magnitudes are only weakly correlated with each other, between $\rho_{\rm s} = +0.08$ and
+$+0.35$, so they are not interchangeable and lumping them together only dilutes the one
+that matters.
 
-The field spread is not the only way to use the corner measurements. Taking instead the
-\emph{magnitude} of each aberration, averaged over the four corner sensors, we find that
-defocus is by far the strongest predictor of the score, at
-$\rho_{\rm s} = +0.357$ for $|z_4|$ against $+0.188$ for the trefoil magnitude, $+0.152$ for
-astigmatism and $+0.062$ for coma. This correlation is robust in a way the others are not.
-Computed within individual nights, which removes the slow drift of the optical state, it is
-unchanged at $+0.352$ and positive on $88\%$ of the $84$ nights with at least $100$ visits.
-It is also not a proxy for the other aberrations or for PSF size: the partial rank
-correlation is $+0.353$ holding the coma magnitude fixed, $+0.343$ holding trefoil fixed and
-$+0.406$ holding the measured FWHM fixed, whereas the coma correlation falls to $-0.008$
-once $|z_4|$ is held fixed.
+The defocus correlation is also robust in a way the others are not. Computed within
+individual nights, which removes the slow drift of the optical state, it is unchanged at
+$+0.352$ and positive on $88\%$ of the $84$ nights with at least $100$ visits. It is not a
+proxy for the other aberrations or for PSF size either: the partial rank correlation is
+$+0.353$ holding the coma magnitude fixed, $+0.343$ holding trefoil, $+0.341$ holding
+astigmatism and $+0.406$ holding the measured FWHM fixed. The reverse does not hold, the
+coma correlation falling to $-0.008$ once $|z_4|$ is held fixed.
 
-Defocus and the asymmetric aberrations also interact, and the interaction suggests that
-defocus is what makes the others visible. Splitting the sample into quartiles of $|z_4|$,
-the rank correlation between the score and the coma magnitude rises monotonically from
-$-0.078$ in the sharpest quartile, of median $|z_4| = 0.09\,\mu$m, to $+0.070$ in the most
-defocused, of median $0.64\,\mu$m. The mirror statistic behaves the same way: the
-correlation between the score and $|z_4|$ rises from $+0.222$ in the quartile with the least
-coma to $+0.463$ in the quartile with the most. The median score itself tells the same
-story. At the sharpest focus it is flat against coma, at $2.9$, $2.4$, $2.1$ and
-$2.3 \times 10^{-4}$ across coma quartiles, whereas at the most defocused it rises
-monotonically, at $7.6$, $8.5$, $8.8$ and $9.6 \times 10^{-4}$. We suspect the mechanism is
-that a defocused PSF is partly an image of the pupil, so that a pupil asymmetry which is
-invisible at best focus prints directly onto the stamp, but we have not tested this.
+Defocus and the asymmetric aberrations also interact. The products of the magnitudes,
+shown as the lower two bars of Figure~\ref{fig:zernike}, correlate more strongly than
+either asymmetric magnitude on its own, at $+0.321$ for $|z_4|\,|{\rm coma}|$ and $+0.381$
+for $|z_4|\,|{\rm trefoil}|$, with the median score rising by factors of $3.52$ and $4.58$
+across their quintiles. We caution that most of this is inherited from defocus: holding
+$|z_4|$ fixed, the partial correlation of the product with the score is $-0.005$ for
+$|z_4|\,|{\rm coma}|$ and $+0.147$ for $|z_4|\,|{\rm trefoil}|$, and the product with
+astigmatism, which we do not show, behaves the same way at $+0.354$. A large correlation
+for a product containing $|z_4|$ is therefore not by itself evidence of an interaction.
+
+The evidence for the interaction comes instead from stratifying on focus, which we show in
+Table~\ref{tab:defocus}. In the sharpest quartile, of median $|z_4| = 0.09\,\mu$m, the
+score is not correlated with the coma magnitude at all, at $\rho_{\rm s} = -0.078$; in the
+most defocused quartile, of median $0.64\,\mu$m, it is $+0.070$, and the rise is
+monotonic. The median score itself tells the same story: at the sharpest focus it is flat
+against coma, at $2.9$, $2.4$, $2.1$ and $2.3 \times 10^{-4}$ across coma quartiles,
+whereas at the most defocused it rises monotonically, at $7.6$, $8.5$, $8.8$ and $9.6
+\times 10^{-4}$. The mirror statistic behaves the same way, the correlation between the
+score and $|z_4|$ rising from $+0.222$ in the quartile with the least coma to $+0.463$ in
+the quartile with the most. We read this as coma entering the PSF only once the image is
+defocused, and we suspect the mechanism is that a defocused PSF is partly an image of the
+pupil, so that a pupil asymmetry which is invisible at best focus prints directly onto the
+stamp. We note two caveats. The amplification is not confined to the odd-$m$ aberrations,
+astigmatism showing it at least as strongly as coma, from $+0.034$ to $+0.208$, so it may
+be a general consequence of defocus rather than something specific to asymmetric modes;
+and we have not tested the pupil-image mechanism directly.
+
+\begin{table}[htbp]
+\caption{Interaction between defocus and the asymmetric aberrations, for the DP2 epoch. The
+$29{,}502$ (visit, band) measurements are split into quartiles of the defocus magnitude
+$|z_4|$, and within each quartile we give the Spearman rank correlation between the
+visit-median shapelet score and the magnitude of each of the three two-component
+aberrations. At the sharpest focus the score carries no information about coma; in the most
+defocused quartile it does.}
+\label{tab:defocus}
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+$|z_4|$ quartile & $N$ & median $|z_4|$ & \multicolumn{3}{c}{$\rho_{\rm s}$ with $\sshape$} & median $\sshape$ \\
+\cmidrule(lr){4-6}
+ & & ($\mu$m) & $|{\rm coma}|$ & $|{\rm trefoil}|$ & $|{\rm astig.}|$ & ($10^{-4}$) \\
+\midrule
+Q1 (sharpest)       & 7,376 & 0.092 & $-0.078$ & $+0.155$ & $+0.034$ & 2.4 \\
+Q2                  & 7,375 & 0.180 & $-0.009$ & $+0.133$ & $+0.076$ & 2.5 \\
+Q3                  & 7,375 & 0.313 & $+0.007$ & $+0.160$ & $+0.083$ & 3.4 \\
+Q4 (most defocused) & 7,376 & 0.640 & $+0.070$ & $+0.186$ & $+0.208$ & 8.8 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
 
 \begin{figure}[htbp]
 \begin{center}
 \includegraphics[width=\textwidth]{score_vs_zernike.pdf}
 \end{center}
-\caption{The shapelet score against the AOS wavefront Zernike coefficients, for the DP2
-epoch. \textit{Left:} Spearman rank correlation between the visit-median shapelet score and
-the peak-to-peak spread of each Zernike coefficient across the four corner wavefront
-sensors. Bars are ordered and coloured by the azimuthal order $m$ of the Zernike mode:
-orange for odd $m$ (coma, $m = 1$; trefoil, $m = 3$) and blue for even $m$ (defocus and
-spherical, $m = 0$; astigmatism, $m = 2$). Note that the absolute correlations are small,
-because the corner sensors sample only four field positions, all outside the science rafts,
-so it is the ordering of the bars rather than their length that carries the result: the odd-$m$
-aberrations, which are the ones capable of generating odd-$m$ shapelet power, rank highest.
-\textit{Right:} the visit-median score against the field spread of $z_8$, the mode with the
-strongest response, with the number of visits per bin on a logarithmic greyscale, the
-running median in orange, and the MEDIUM and HIGH tier boundaries as dotted lines.}
+\caption{The shapelet score against the AOS corner wavefront Zernikes, for the DP2 epoch.
+\textit{Left:} Spearman rank correlation between the visit-median shapelet score and each
+aberration, used as the peak-to-peak field spread of the signed coefficients across the
+four corner sensors (blue) and as the magnitude averaged over the four corners (orange).
+The two components of astigmatism, coma and trefoil are combined in quadrature, and $m$ is
+the azimuthal order of the aberration. The green bars are the products of the defocus
+magnitude with the coma and trefoil magnitudes. \textit{Right:} the visit-median score
+against the defocus magnitude $|z_4|$, with the number of visits per bin on a logarithmic
+greyscale, the running median in orange, and the MEDIUM and HIGH tier boundaries as dotted
+lines.}
 \label{fig:zernike}
 \end{figure}
 
@@ -903,12 +957,12 @@ findings are as follows.
         matched (visit, raft) measurements, with a near-proportional relation
         $\smom \approx 3.2\,\sshape$ that is the same in all six bands.
   \item \textbf{The score tracks real optical aberration.} Against the AOS corner wavefront
-        sensors, an entirely independent instrument, the coma modes give the largest
-        response to field spread, a factor $2.05$ and $2.35$ rise in median score between
-        the lowest and highest quintile, against $1.10$ for the astigmatism mode $z_5$.
-        Taken as magnitudes rather than field spreads, defocus is the strongest predictor
-        of all, at $\rho_{\rm s} = +0.357$, and the score responds to coma only when the
-        focus is poor.
+        sensors, an entirely independent instrument, coma gives the largest response to
+        field spread, a factor $2.62$ rise in median score between the lowest and the
+        highest quintile, against $1.32$--$1.38$ for the even-$m$ aberrations. Taken as
+        magnitudes rather than field spreads, defocus is the strongest predictor of all, at
+        $\rho_{\rm s} = +0.357$, and the score responds to coma only when the focus is
+        poor.
   \item \textbf{The score is a practical nightly monitor.} The fraction of PSFs above the
         HIGH threshold has a median over nights of $2.2\%$ but ranges from $0\%$ to $28.9\%$,
         with coherent month-scale structure that separates good optical periods from bad
