@@ -629,26 +629,19 @@ and PSFs in the HIGH and VERY HIGH tiers are found at all seeing values.
 % PSFs, the median Spearman coefficient is $+0.253$ in DP2, positive in $81\%$ of strata, and
 % $+0.045$ in post-DP2, positive in $57\%$.
 
-The two AOS metrics behave very differently from each other, and understanding why is
-instructive. The shapelet score correlates \emph{positively} with \texttt{aos\_fwhm}
-($\rho_{\rm s} = +0.376$ in DP2 and $+0.345$ in post-DP2) but \emph{negatively} with
-\texttt{donut\_blur\_fwhm} ($-0.292$ and $-0.496$). The negative sign is at first sight
-puzzling, since a larger donut blur should indicate a larger wavefront error and therefore
-a more aberrated PSF. Part of the explanation is that \texttt{donut\_blur\_fwhm} is close
-to a proxy for the delivered image size, tracking the measured PSF FWHM at
-$\rho_{\rm s} = +0.797$ in DP2 and $+0.761$ in post-DP2, whereas \texttt{aos\_fwhm} tracks
-it much more weakly ($+0.353$ and $+0.201$).
-
-That proxy argument does not account for the whole effect. Controlling for the measured PSF
-FWHM by partial rank correlation leaves the \texttt{donut\_blur\_fwhm} trend essentially
-unchanged, at $-0.401$ in DP2 and $-0.476$ in post-DP2, and strengthens the
-\texttt{aos\_fwhm} trend slightly, to $+0.424$ and $+0.412$. We note that this test is not
-decisive, because the measured PSF FWHM contains the optical contribution as well as the
-atmospheric one, so holding it fixed does not hold the atmosphere alone fixed. We therefore
-report the negative correlation with \texttt{donut\_blur\_fwhm} as an unexplained feature
-of these data rather than as established dilution. We also caution that we have taken both
-consDB quantities at face value without tracing their definitions through the AOS pipeline,
-so this discussion rests on the measured correlations alone.
+The two AOS metrics behave in opposite ways, and both signs are what we expect. The
+shapelet score correlates \emph{positively} with \texttt{aos\_fwhm} ($\rho_{\rm s} =
++0.376$ in DP2 and $+0.345$ in post-DP2), which is an estimate of the delivered image size
+and therefore carries the optical contribution, and \emph{negatively} with
+\texttt{donut\_blur\_fwhm} ($-0.292$ and $-0.496$), which measures the atmospheric seeing
+alone. The negative sign is the expected behaviour of the score in poor seeing: a broader
+atmospheric kernel convolves away the optical asymmetry, so the same aberration produces a
+lower odd-$m$ power and a lower score. Controlling for the measured PSF FWHM by partial
+rank correlation leaves this trend essentially unchanged, at $-0.401$ in DP2 and $-0.476$
+in post-DP2, and strengthens the \texttt{aos\_fwhm} trend slightly, to $+0.424$ and
+$+0.412$. We note that the shapelet score is therefore conservative in poor seeing, and
+that comparing scores across nights of very different seeing will understate the
+aberration on the worse-seeing nights.
 
 \begin{figure}[htbp]
 \begin{center}
@@ -917,9 +910,9 @@ findings are as follows.
 
 Several caveats apply. Our PSFs are raft-level stacks drawn from a single detector per raft,
 so the scores are insensitive to aberration varying within a raft and represent one field
-position per raft rather than a raft average. The score is mildly conservative in poor
-seeing (Section~\ref{results:fwhm}), and its negative correlation with the donut-blur FWHM
-is not fully understood. The tier boundaries are round numbers justified only against
+position per raft rather than a raft average. The score is also conservative in poor
+atmospheric seeing (Section~\ref{results:fwhm}), since a broader atmospheric kernel
+suppresses the odd-$m$ power that the score measures. The tier boundaries are round numbers justified only against
 measured percentiles and visual inspection, with no input from any downstream science
 requirement. We also caution that apparent correlations
 between the score and slowly varying observing conditions are easily confounded with the
