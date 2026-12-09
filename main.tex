@@ -294,10 +294,12 @@ proxy for the aberration gradient across the field, and the magnitude $\langle |
 \rangle_j$ averaged over the four corners, as a measure of how large the aberration is.
 Both are used in Section~\ref{results:optics}.
 
-\textbf{Delivered image quality.} We use \texttt{aos\_fwhm}, the AOS estimate of the
-delivered FWHM, and \texttt{donut\_blur\_fwhm}, the atmospheric FWHM contribution inferred from the
-donut blur on the wavefront sensors. Both are independent of our shapelet measurement and
-provide the comparison baseline in Section~\ref{results:fwhm}.
+\textbf{Optical and atmospheric FWHM.} We use \texttt{aos\_fwhm}, the FWHM contributed by
+the optical system as inferred by the AOS, and \texttt{donut\_blur\_fwhm}, the atmospheric
+FWHM contribution inferred from the donut blur on the wavefront sensors. The two therefore
+separate the optical and atmospheric contributions to the delivered image size. Both are
+independent of our shapelet measurement and provide the comparison baseline in
+Section~\ref{results:fwhm}.
 
 
 % ============================================================================
@@ -593,8 +595,8 @@ mark the tier boundaries at $S_{\rm shapelet} = 0.002$, $0.005$ and $0.02$.}
 
 In this section we study a key property of the shapelet score, its independence from the
 PSF size. Three size metrics are available: the FWHM measured from the stacked PSF stamp
-itself, and two per-visit estimates from the active-optics system, the AOS FWHM
-(\texttt{aos\_fwhm}) and the donut-blur FWHM (\texttt{donut\_blur\_fwhm}). In
+itself, and two per-visit estimates from the active-optics system, the optical FWHM
+contribution (\texttt{aos\_fwhm}) and the atmospheric one (\texttt{donut\_blur\_fwhm}). In
 Figure~\ref{fig:fwhm} we show the scatter of the shapelet score against all three, for both
 epochs, with all six bands pooled. We note that the two AOS quantities are per visit, so
 every raft of a visit carries the same value, whereas the measured FWHM is that stamp's
@@ -629,19 +631,19 @@ and PSFs in the HIGH and VERY HIGH tiers are found at all seeing values.
 % PSFs, the median Spearman coefficient is $+0.253$ in DP2, positive in $81\%$ of strata, and
 % $+0.045$ in post-DP2, positive in $57\%$.
 
-The two AOS metrics behave in opposite ways, and both signs are what we expect. The
-shapelet score correlates \emph{positively} with \texttt{aos\_fwhm} ($\rho_{\rm s} =
-+0.376$ in DP2 and $+0.345$ in post-DP2), which is an estimate of the delivered image size
-and therefore carries the optical contribution, and \emph{negatively} with
-\texttt{donut\_blur\_fwhm} ($-0.292$ and $-0.496$), which measures the atmospheric seeing
-alone. The negative sign is the expected behaviour of the score in poor seeing: a broader
-atmospheric kernel convolves away the optical asymmetry, so the same aberration produces a
-lower odd-$m$ power and a lower score. Controlling for the measured PSF FWHM by partial
-rank correlation leaves this trend essentially unchanged, at $-0.401$ in DP2 and $-0.476$
-in post-DP2, and strengthens the \texttt{aos\_fwhm} trend slightly, to $+0.424$ and
-$+0.412$. We note that the shapelet score is therefore conservative in poor seeing, and
-that comparing scores across nights of very different seeing will understate the
-aberration on the worse-seeing nights.
+The two AOS metrics split the delivered image size into its optical and atmospheric parts,
+and the score responds to them with opposite signs, as we would hope. It correlates
+\emph{positively} with \texttt{aos\_fwhm}, the FWHM contributed by the optics ($\rho_{\rm
+s} = +0.376$ in DP2 and $+0.345$ in post-DP2), and \emph{negatively} with
+\texttt{donut\_blur\_fwhm}, the atmospheric contribution ($-0.292$ and $-0.496$). The
+positive sign is the result we want from an optical metric: a visit whose optics degrade
+the image also carries more odd-$m$ power. The negative sign is the expected behaviour in
+poor seeing, where a broader atmospheric kernel convolves away the optical asymmetry, so
+that the same aberration produces a lower score. Both trends survive at fixed measured PSF
+FWHM, the partial rank correlations being $+0.424$ and $+0.412$ for \texttt{aos\_fwhm} and
+$-0.401$ and $-0.476$ for \texttt{donut\_blur\_fwhm}. We note that the shapelet score is
+therefore conservative in poor seeing, and that comparing scores across nights of very
+different seeing will understate the aberration on the worse-seeing nights.
 
 \begin{figure}[htbp]
 \begin{center}
