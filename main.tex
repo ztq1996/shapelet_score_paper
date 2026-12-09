@@ -56,7 +56,7 @@ Sandrine Thomas\supit{e}, Elana K. Urbach\supit{v}%
 }
 
 
-\authorinfo{Send correspondence to T. Zhang: \texttt{tq96zhang@gmail.com}}
+\authorinfo{Send correspondence to Tianqing Zhang: \texttt{tqzhang@stanford.edu}}
 
 
 \maketitle
@@ -82,7 +82,7 @@ Sandrine Thomas\supit{e}, Elana K. Urbach\supit{v}%
 \supit{r}McWilliams Center for Cosmology and Astrophysics, Department of Physics, Carnegie Mellon University, Pittsburgh, PA 15213, USA\\
 \supit{s}Division of Physics, Mathematics and Astronomy, California Institute of Technology, Pasadena, CA 91125, USA\\
 \supit{t}Kavli Institute for Particle Astrophysics and Cosmology, SLAC National Accelerator Laboratory, Menlo Park, CA 94025, USA\\
-\supit{u}\tianqing{TODO: affiliation for Phil Puxley. I could not verify this one from authordb.yaml or from a recent paper.}\\
+\supit{u}Association of Universities for Research in Astronomy (AURA), Washington, DC, USA\\
 \supit{v}Department of Physics, Harvard University, 17 Oxford St., Cambridge, MA 02138, USA\par
 }
 
@@ -91,16 +91,18 @@ Sandrine Thomas\supit{e}, Elana K. Urbach\supit{v}%
 \begin{abstract}
 Image quality at the Vera C. Rubin Observatory is usually summarised by the PSF full width
 at half maximum and ellipticity, both second-moment quantities dominated by the atmosphere.
-Neither is sensitive to the asymmetric optical aberrations, chiefly coma and trefoil, so a visit can be taken in excellent seeing and still deliver a badly asymmetric PSF, which makes it unsuitable for many science analyses.  
-We present the \emph{shapelet score} as a metric sensitive to exactly those aberrations
-and blind to the atmosphere by construction. Decomposing each PSF into polar shapelets, we
+Neither is sensitive to the asymmetric optical aberrations, mainly coma and trefoil, so a 
+visit can be taken in excellent seeing and still deliver a badly asymmetric PSF, which makes 
+it unsuitable for many science analyses.  
+We present the \emph{shapelet score} as a metric to detect exactly those visits with severe aberrations
+which are blind to second-moment-based metrics. Decomposing each PSF into polar shapelets, we
 show on simulated point-symmetric atmospheric PSFs that the coefficients with odd spin $m$
-vanish, while the even-$m$ coefficients absorb all
-the atmospheric variation. We define the \emph{shapelet score} as the odd-$m$ fraction of
-shapelet power.
-We measure the shapelet score on for $1{,}949{,}189$ raft-stacked PSFs from $94{,}422$ LSSTCam visits taken between 2025 April and 2026 July. 
-We show visual evidence that the shapelet score strongly correlates with the irregularity of the PSF. We demonstrate that the shapelet score can be used as a nightly monitor metric for image quality. 
-We propose the shapelet score as an image-quality metric complementary to PSF size and to the existing AOS-derived metrics.
+vanish, while the even-$m$ coefficients absorb all the atmospheric variation. 
+We define the \emph{shapelet score} as the odd-$m$ fraction of shapelet power.
+We confirm by eye that the shapelet score has excellent discriminating power for severely asymmetric PSFs. 
+We measure the shapelet score on for $\approx 2$ million raft-stacked PSFs from $\approx 100,000$ LSSTCam visits taken between 2025 April and 2026 July. 
+We show visual evidence that the shapelet score strongly correlates with the irregularity of the PSF. 
+We propose the shapelet score as an image-quality metric complementary to PSF size and to the existing AOS-derived metrics, and as a nightly monitor metric.
 \end{abstract}
 
 \keywords{Rubin Observatory, point spread function, image quality, active optics}
@@ -122,82 +124,74 @@ PSF \cite{Chang2013}, and a smaller PSF separates close pairs that would otherwi
 blended into a single detection, which is a known source of bias in shear measurement
 \cite{Dawson2016, Nourbakhsh2022}. Conversely, a PSF that is poorly modelled leaks directly
 into galaxy shape measurements and hence into cosmological parameter constraints
-\cite{HirataSeljak2003, Mandelbaum2018, Jarvis2021, Zhang2023}, at a level for which the
-survey's precision targets leave little room \cite{DESC_SRD}. Monitoring the delivered PSF
-night by night and across the focal plane is therefore both an operational requirement and
+\cite{HirataSeljak2003, Mandelbaum2018, Jarvis2021, Zhang2023}, and is subject to a strict requirement by \cite{DESC_SRD}. 
+Delivering and monitoring a small and symmetric PSF across 
+the focal plane is therefore both an operational requirement and
 a prerequisite for the survey's precision-cosmology goals. That monitoring has to track not
 only how large and how elliptical the delivered PSF is, but also how irregular and
 asymmetric it is.
 
 In practice, image quality is often summarised by second-moment quantities: the full width
-at half maximum (FWHM) and the two components of the PSF ellipticity. These are cheap to
-compute and capture the dominant behaviour of the PSF, but for our purpose they have two
+at half maximum (FWHM) and the two components of the PSF ellipticity. These capture the 
+dominant behaviour of the PSF, but they have two
 shortcomings. The first is that they are dominated by the atmosphere. Ground-layer seeing
 sets the FWHM and contributes most of the ellipticity, so a visit taken through good
 seeing will report excellent second-moment image quality even when the optical system is
 misaligned. The failure modes that the Rubin active optics system (AOS) attempts to correct
-are precisely those to which second moments are least sensitive: coma, trefoil, and
+are precisely those to which second moments are not so sensitive: coma, trefoil, and
 higher-order asymmetric aberrations from mirror figure error, hexapod misalignment, or
 incomplete AOS convergence \cite{Xin2015}. A compact, nearly round PSF can still be badly
 aberrated, and an aberration of this kind can sit undetected behind a reassuring FWHM.
 
 The second shortcoming is that an irregular PSF degrades measurements in its own right,
-whatever its size. Part of the reason is that an asymmetric PSF is harder to model. PSF
+whatever its size. The main reason is that an asymmetric PSF is harder to model. PSF
 models are interpolated across the focal plane from a finite number of stars using a basis
 of limited flexibility \cite{Jarvis2021}, so the higher-order, asymmetric structure of the
 profile is typically the part least well captured, and whatever the model misses is left
-behind as a residual. Those residuals then propagate into the measurements. Standard
-centroiding algorithms return a biased position in the presence of an asymmetric PSF
+behind as a residual. Those residuals then propagate into the catalog level measurements. 
+Standard centroiding algorithms return a biased position in the presence of an asymmetric PSF
 \cite{Pier2003}, and more generally inaccuracies in the PSF model propagate directly into
 measured positions, with astrometry more sensitive to them than photometry is
 \cite{AndersonKing2000}. For weak lensing, the moments of the PSF beyond second order
 propagate into the inferred shear and contribute a systematic that the second-moment
-description does not capture \cite{Zhang2023}. A small but irregular PSF therefore carries
+description does not capture \cite{Zhang2023b}. A small but irregular PSF therefore carries
 a cost of its own, over and above what it indicates about the state of the optics.
 
 The observatory already measures the wavefront directly, through annular Zernike
 coefficients estimated by curvature sensing at the four corner wavefront sensors
 \cite{Xin2015}, and these are a powerful and well-established diagnostic of the optical
 state. They are, however, measured at only four positions at the edge of the focal plane,
-while a metric computed from the science images themselves samples the full focal plane
-and describes the PSF that the science measurements actually see. We regard the two as
-complementary: an independent handle on image quality, derived from a different instrument
-and a different analysis path, is valuable in its own right.
+while we are missing a complementary metric computed from the science images themselves 
+across the full focal plane and describing the asymmetry and irregularity of the PSF. 
 
-This motivates a metric built from the science images, sensitive to exactly the asymmetric
-optical modes that second moments miss, and insensitive to the atmosphere by construction.
+This motivates a metric built from the science images, sensitive to the asymmetric
+optical modes, and insensitive to the atmosphere by construction.
 We decompose each PSF into a polar shapelet basis, the Gauss-Laguerre eigenfunctions of
 the two-dimensional quantum harmonic oscillator
 \cite{Refregier2003, MasseyRefregier2005, BernsteinJarvis2002}, and propose the
 \emph{shapelet score}, defined as the fraction of the total shapelet power carried by the
 modes with odd spin $m$. Those modes vanish identically for any point-symmetric
-profile, so the score responds only to genuine asymmetry in the image. We use a simulated
+profile, so the score responds only to asymmetry in the image. We use a simulated
 population of atmospheric PSFs, spanning a realistic range of size, ellipticity and radial
 profile shape, to show that the score is decoupled from the atmospheric component of the
-PSF: across the simulated population the odd-$m$ coefficients stay at the level of
-numerical round-off, while the even-$m$ coefficients absorb all of the atmospheric
-variation.
+PSF.
 
 We measure the shapelet score for $1{,}949{,}189$ raft-stacked PSFs drawn from $94{,}422$
-LSSTCam visits spanning April 2025 to July 2026, covering both the Data Preview 2 (DP2)
-processing \cite{DP2} and subsequent nightly validation. Inspecting stacked PSF images
-across the range of the score, we demonstrate that it is a good metric for PSF
+LSSTCam visits spanning April 2025 to July 2026, covering both the Data Preview 2 (DP2) \cite{DP2} 
+the subsequent early operation, and the begining of the LSST survey. Inspecting stacked PSF images
+across the range of the score, we demonstrate that the shapelet score is a good metric for PSF
 irregularity: low-scoring stamps are round and compact, while high-scoring stamps show the
 displaced cores and one-sided flares characteristic of coma and trefoil. We also compute a
 complementary \emph{moment score} from the spin-1 (coma) and spin-3 (trefoil) combinations
-of the third-order adaptive moments of the same stars, built from entirely different
-machinery, and find the two scores in close agreement, at a Spearman rank correlation of
-$\rho_{\rm s} = +0.923$. We then study how the shapelet score correlates with a range of
-other quantities: the delivered PSF size, the AOS estimates of image quality, and the
-wavefront Zernike coefficients measured at the corner sensors. The score
-is computed by the LSST Science Pipelines and published per detector and visit in the
-\texttt{DetectorVisitProcessingSummary} table of the Rubin science data model schemas
-\cite{SDMSchemas}, so it is available directly as a record of delivered image quality. We
-propose the shapelet score as a complement to the PSF size and AOS-derived metrics already
+of the third-order adaptive moments of the same stars, built from higher order moments, 
+and find the two scores in close agreement. We then study how the shapelet score correlates 
+with a range of other quantities. The score is now computed by the LSST Science Pipelines and 
+published per detector and visit, so it is available directly as a record of delivered image quality. 
+We propose the shapelet score as a complement to the PSF size and AOS-derived metrics already
 in use.
 
 The paper is organized as follows. Section~\ref{data:0} describes the LSSTCam data and the
-auxiliary catalogs. Section~\ref{method:0} sets out the shapelet formalism, presents the
+auxiliary catalogs. Section~\ref{method:0} defines the shapelet formalism, presents the
 atmospheric simulation that motivates the mode selection, and defines both scores.
 Section~\ref{results:0} presents the measured distributions, validates the scores visually
 and against the higher-order moments, and demonstrates their behaviour as a function of
@@ -209,23 +203,22 @@ observing conditions and of time. We conclude in Section~\ref{conclusion:0}.
 \label{data:0}
 
 In this section we describe the two LSSTCam epochs (Section~\ref{data:visits}), the PSF star
-stamps and how they are stacked (Section~\ref{data:stamps}), the higher-order moment catalog
+stamps and how they are processed (Section~\ref{data:stamps}), the higher-order moment catalog
 (Section~\ref{data:moments}), and the auxiliary metadata (Section~\ref{data:zernike}).
 
 \subsection{LSSTCam epochs}
 \label{data:visits}
 
 All data in this work were taken with LSSTCam on the Simonyi Survey Telescope. We analyse
-two epochs, treated throughout on an equal footing: \textbf{DP2}, visits processed by the
+two epochs: \textbf{DP2}, visits processed by the
 Data Preview 2 Data Release Production \cite{DP2} with Rubin Science Pipelines
 \texttt{v30}, spanning 2025 April 24 to 2026 January 6; and \textbf{post-DP2}, visits
 processed by the nightly-validation pipelines after the DP2 cutoff, spanning 2026 January
 1 to 2026 July 13.
 
 Table~\ref{tab:sample} summarises the sample: $1{,}949{,}189$ raft-stacked PSFs from
-$94{,}422$ visits over \ugrizy. The $i$ band is by far the best-sampled, and we use it for
-figures requiring a single representative band; results for the remaining bands are shown
-wherever they differ.
+$94{,}422$ visits over \ugrizy. The $i$ band is the best-sampled, and we use it for
+figures requiring a single band.
 
 \begin{table}[htbp]
 \caption{Summary of the PSF sample. ``PSFs'' counts raft-stacked PSF stamps, each of which
@@ -279,9 +272,8 @@ image per raft per visit.
 \label{data:moments}
 
 For the moment score of Section~\ref{method:moment_score} we use the adaptive-moment
-measurements produced by the LSST Science Pipelines for the same PSF stars. Third-order
-moments come from the \texttt{ext\_shapeHSM\_HigherOrderMomentsSource} plugin, which
-measures the normalised moments $M_{pq}$ in the coordinate frame standardized by the HSM
+measurements produced by the LSST Science Pipelines for the same PSF stars. 
+The higher moments $M_{pq}$ in the coordinate frame are standardized by the HSM
 adaptive second moments \cite{HirataSeljak2003, BernsteinJarvis2002}, making them
 dimensionless and second-moment-independent \cite{Zhang2023}. From the per-star measurements we form, for each visit, the
 median of every moment over the stars in each science raft.
@@ -293,8 +285,8 @@ We take three classes of auxiliary metadata from the Consolidated Database (cons
 to our visits by \texttt{visit\_id}.
 
 \textbf{Wavefront Zernikes.} The Rubin AOS estimates the wavefront by curvature sensing on
-the four corner wavefront sensors \cite{Xin2015}. From the \texttt{ccdvisit1\_quicklook}
-table we retrieve the annular Zernike coefficients $z_4$ through $z_{11}$ at each corner
+the four corner wavefront sensors \cite{Xin2015}. We retrieve the annular Zernike coefficients 
+$z_4$ through $z_{11}$ at each corner
 in the Noll ordering \cite{Noll1976}, covering defocus, astigmatism, coma, trefoil and
 spherical. From these we form two per-visit quantities for each mode: the peak-to-peak
 spread $\max_j z_i^{(j)} - \min_j z_i^{(j)}$ over the four corner positions $j$, as a
@@ -303,8 +295,8 @@ proxy for the aberration gradient across the field, and the magnitude $\langle |
 Both are used in Section~\ref{results:optics}.
 
 \textbf{Delivered image quality.} We use \texttt{aos\_fwhm}, the AOS estimate of the
-delivered FWHM, and \texttt{donut\_blur\_fwhm}, the FWHM contribution inferred from the
-donut images on the wavefront sensors. Both are independent of our shapelet measurement and
+delivered FWHM, and \texttt{donut\_blur\_fwhm}, the atmospheric FWHM contribution inferred from the
+donut blur on the wavefront sensors. Both are independent of our shapelet measurement and
 provide the comparison baseline in Section~\ref{results:fwhm}.
 
 
@@ -312,7 +304,7 @@ provide the comparison baseline in Section~\ref{results:fwhm}.
 \section{THE SHAPELET SCORE}
 \label{method:0}
 
-In this section we define the shapelet score. In Section~\ref{method:shapelet} we set out
+In this section we define the shapelet score. In Section~\ref{method:shapelet} we describe
 the shapelet decomposition of the PSF. In Section~\ref{method:atm} we present a simple
 atmospheric PSF simulation and show that the odd-$m$ shapelet coefficients are insensitive
 to the atmosphere, which motivates the definition of the score in
@@ -325,12 +317,11 @@ four quality tiers, and validate those tiers directly against example PSF stamps
 \label{method:shapelet}
 
 Shapelets are the eigenfunctions of the two-dimensional quantum harmonic oscillator, a
-complete orthonormal basis in which a localised image can be expanded to a chosen maximum
+complete orthonormal basis in which a localised image can be expanded to a maximum
 order \cite{Refregier2003, BernsteinJarvis2002}. We use the polar (Gauss--Laguerre) form
 \cite{MasseyRefregier2005}, whose basis functions carry a definite azimuthal dependence
 $e^{im\theta}$ and therefore separate the image into components of explicit rotational
-symmetry. 
-We write the surface brightness of a PSF as
+symmetry.  We write the surface brightness of a PSF as
 \begin{equation}
 I(r, \theta) = \frac{1}{\sigma^2} \sum_{pq} b_{pq}\,
                \psi_{pq}\!\left(\frac{r}{\sigma}, \theta\right),
@@ -383,19 +374,18 @@ coefficients are insensitive to the atmospheric PSF.
 
 We generate $1000$ realisations of an atmospheric PSF, each the sum of two Moffat profiles
 with independently drawn parameters: FWHM uniform on $[0.5, 1.2]\arcsec$, Moffat $\beta$
-uniform on $[2.5, 4.5]$, and shear components $g_1, g_2$ drawn from a normal distribution of
+uniform on $[2.5, 4.5]$, and ellipticity components $g_1, g_2$ drawn from a normal distribution of
 width $0.03$ and clipped at $|g| < 0.3$. We use a two-component profile to mimic the more
 realistic case of a changing atmospheric PSF, which can vary in size, shape and radial
-profile within a single exposure. Crucially, each component is centred at the origin, so
-every realisation is point-symmetric: the population contains atmospheric variation and, by
-construction, no optical asymmetry whatsoever. We fit each with the same procedure used for
-the data, recovering all $1000$ fits with measured FWHM spanning $0.56$--$1.32\arcsec$.
+profile within a single exposure. Each component is centred at the origin, so
+every realisation is point-symmetric: the population contains atmospheric variation and no optical asymmetry. 
+We then fit each with the shapelet decomposition.
 
 Figure~\ref{fig:atm} shows the sensitivity of each shapelet coefficient to the variable
 atmospheric PSF, as the standard deviation of the coefficient across realisations. The
-even-$m$ coefficients vary substantially, whereas every odd-$m$ coefficient has
-$\sigma \le 1.4 \times 10^{-16}$, zero at the level of double-precision round-off. The
-odd-$m$ coefficients are therefore effectively insensitive to atmospheric variation. This
+even-$m$ coefficients vary substantially, whereas every odd-$m$ coefficient is zero 
+at the level of double-precision round-off. 
+The odd-$m$ coefficients are therefore effectively insensitive to atmospheric variation. This
 follows from symmetry alone: any point-symmetric PSF has no odd-$m$ power at all, whether a
 Gaussian, a Moffat, a Kolmogorov profile, an elliptical version of any of these, or the PSF
 of a perfectly aligned telescope.
@@ -426,7 +416,7 @@ total shapelet power carried by the odd-$m$ modes:
 
 At $n \le 6$ the numerator runs over five modes, $b_{33}$, $b_{31}$, $b_{55}$, $b_{53}$ and
 $b_{51}$, or ten of the 28 real coefficients once real and imaginary parts are counted
-separately. The score is dimensionless, bounded in $[0, 1]$, and rotationally invariant.
+separately. The score is dimensionless, bounded in $[0, 1]$, and is rotationally invariant.
 Normalising by the total power makes it independent of the stamp flux
 normalisation, and, because $\sigma$ is set by the adaptive moments, largely independent of
 PSF size. We test this last claim directly in Section~\ref{results:fwhm}.
@@ -434,18 +424,16 @@ PSF size. We test this last claim directly in Section~\ref{results:fwhm}.
 Two exclusions deserve comment. First, we exclude the $n = 1$ modes, which are odd in $m$
 but describe a displacement of the profile rather than a distortion of it: a stamp whose
 centroid is offset from the fitted centre acquires $n = 1$ power without being asymmetric,
-so including them would make the score sensitive to stamp registration. This matters in
-practice, since in the $i$-band data the $n = 1$ modes carry a median fractional power of
-$1.8 \times 10^{-4}$, roughly a quarter of the typical score. The LSST Science Pipelines
-publish both choices for every detector-visit in the
+so including them would make the score sensitive to stamp registration. 
+The LSST Science Pipelines publish both choices for every detector-visit in the
 \texttt{DetectorVisitProcessingSummary} table of the Rubin science data model schemas
 \cite{SDMSchemas}: \texttt{shapeletsOnlyIqScore} is built from the non-atmospheric
 coefficients alone, while \texttt{shapeletsIqScore} additionally includes power from the
 median offset between the centroids used in the decomposition and those of the centroid
-slot. The score we define here is the analogue of the former. Second, we truncate at
+slot. The score we define here is the analogue of the former. Secondly, we truncate at
 $n \le 6$; higher orders would add further odd-$m$ modes, but at fixed stamp size and noise
 level they are increasingly poorly constrained, and we find $n \le 6$ already captures the
-asymmetries visible by eye (Section~\ref{method:tiers}).
+majority of asymmetries visible by eye (Section~\ref{method:tiers}).
 
 \subsection{The moment score}
 \label{method:moment_score}
@@ -455,21 +443,17 @@ Section~\ref{data:moments}, both as a cross-check and because moments are alread
 by the LSST Science Pipelines \cite{Pipelines2026} for every star. Following
 Ref.~\citenum{Zhang2023}, we form the spin-1 and spin-3 combinations of the normalised
 third moments $M_{pq}$,
-
 \begin{align}
 c_{11} &= M_{30} + M_{12},  &  c_{12} &= M_{21} + M_{03}, \label{eq:coma}\\
 c_{31} &= M_{30} - 3 M_{12}, &  c_{32} &= 3 M_{21} - M_{03}, \label{eq:trefoil}
 \end{align}
-
 where $(c_{11}, c_{12})$ transform as spin-1 under rotation and describe the coma-like
 asymmetry of the PSF, and $(c_{31}, c_{32})$ transform as spin-3 and describe the
 trefoil-like asymmetry. The moment score is the weighted sum of their squared moduli,
-
 \begin{equation}
 \smom = 3\left(c_{11}^2 + c_{12}^2\right) + \left(c_{31}^2 + c_{32}^2\right),
 \label{eq:moment_score}
 \end{equation}
-
 which, like the shapelet score, is dimensionless and rotationally invariant. The factor of
 three up-weights the coma term; we adopt it for consistency with the metric already in use
 for observatory monitoring, and note that the choice affects the normalisation of $\smom$
@@ -498,7 +482,7 @@ and for the two intermediate tiers PSFs near the geometric midpoint, so that the
 spans the full visual range of the metric.
 
 The progression is clear by eye. LOW-tier stamps are round and compact; MEDIUM-tier stamps
-show mild elongation; HIGH-tier stamps display an unmistakable comatic profile, a displaced,
+show mild asymmetric elongation; HIGH-tier stamps display an unmistakable comatic profile, a displaced,
 asymmetric core with a one-sided flare; and VERY HIGH-tier stamps are strongly aberrated,
 one showing the double-lobed morphology characteristic of a large misalignment term. The
 shapelet model reconstructs the PSF correctly in every tier, reproducing the asymmetric
@@ -509,8 +493,7 @@ four: $\smom$ spans $2.7 \times 10^{-6}$ to $3.8 \times 10^{-5}$ for the LOW exa
 $0.0076$--$0.0154$ for MEDIUM, $0.0376$--$0.0525$ for HIGH and $0.095$--$0.236$ for VERY
 HIGH. Since the moment score shares no machinery with the shapelet fit, this ordering is a
 non-trivial consistency check. The annotated FWHM values, by contrast, are interleaved
-across tiers. The LOW examples have the \emph{largest} FWHM of any row, at
-$1.17$--$1.84\arcsec$, against $0.92$--$1.36\arcsec$ for HIGH, anticipating the result of
+across tiers, which matches the result of
 Section~\ref{results:fwhm} that PSF size and PSF asymmetry are close to independent.
 
 \begin{figure}[htbp]
@@ -519,7 +502,8 @@ Section~\ref{results:fwhm} that PSF size and PSF asymmetry are close to independ
 \end{center}
 \caption{Example $i$-band raft-stacked PSF stamps from each quality tier, one tier per row,
 from the DP2 sample. Each pair shows the stacked star image, marked \textit{Data}, next to
-its $n \le 6$ shapelet reconstruction, marked \textit{Shapelet}. The annotation gives the shapelet score $S_{\rm sh}$, the moment score
+its $n \le 6$ shapelet reconstruction, marked \textit{Shapelet}. 
+The annotation gives the shapelet score $S_{\rm sh}$, the moment score
 $S_{\rm mom}$ and the FWHM in arcseconds. The asymmetry visible by eye correlates with the
 shapelet score, and the shapelet reconstruction matches the data closely in every example.}
 \label{fig:gallery}
@@ -548,19 +532,16 @@ distribution is broad and strongly right-skewed: it peaks near $S_{\rm shapelet}
 $10^{-2}$.
 
 The distributions are similar in all six bands but shift systematically to higher scores
-with wavelength: in DP2 the median rises from $1.8 \times 10^{-4}$ in $u$ to $4.9 \times
-10^{-4}$ in $y$. Two plausible contributions, which we do not attempt to separate here, are
+with wavelength. Two plausible contributions, which we do not attempt to separate here, are
 that the redder bands see better seeing, so a fixed optical aberration represents a larger
 fraction of the total PSF power, and that the $u$ band has the fewest and faintest stars per
 stamp, so its scores are the most affected by noise. Comparing epochs, post-DP2 has modestly
-higher medians in $u$, $i$, $z$ and $y$, the $i$-band median rising from
-$4.0 \times 10^{-4}$ to $4.9 \times 10^{-4}$, but a lighter upper tail: its P99 is lower
-than in DP2 in all six bands, and its P95 in all but $y$. We caution against reading the
+higher medians in $u$, $i$, $z$ and $y$. However, we caution against reading the
 shift in the median as a simple degradation, since post-DP2 covers a period of active work on
 the telescope optics, and Section~\ref{results:monitoring} shows that the elevated scores are
-concentrated in 2026 January to March rather than spread uniformly over the epoch.
+concentrated in 2026 January to March.
 
-The measured distributions bear out the tier boundaries of Section~\ref{method:tiers}. The
+The measured distributions motivate the tier boundaries of Section~\ref{method:tiers}. The
 last four columns of Table~\ref{tab:percentiles} give the resulting tier occupancy of each
 band in each epoch.
 
@@ -620,42 +601,36 @@ every raft of a visit carries the same value, whereas the measured FWHM is that 
 own.
 
 We find no appreciable correlation between the score and the measured PSF FWHM in either
-epoch, with a Spearman coefficient of $\rho_{\rm s} = -0.043$ in DP2 and $-0.232$ in
-post-DP2; no individual band exceeds $|\rho_{\rm s}| = 0.28$.
+epoch, with a Spearman coefficient of $\rho_{\rm s} = -0.043$ in DP2 and a slight anti-correlation of $-0.232$ in
+post-DP2.
+The more important point is the vertical extent of the distribution. Knowing the FWHM of a 
+visit tells one almost nothing about whether its PSF is aberrated,
+and PSFs in the HIGH and VERY HIGH tiers are found at all seeing values.
 
-The more important point is the vertical extent of the distribution. Averaged over bins
-between $0.6\arcsec$ and $1.5\arcsec$, the ratio of the $95$th to the $5$th percentile at
-fixed FWHM is $76$ in DP2 and $102$ in post-DP2, whereas the running median, the orange
-line, varies by only a factor of $1.9$ and $2.7$ over the same range. The scatter at fixed
-seeing is therefore one to two orders of magnitude larger than any trend with seeing:
-knowing the FWHM of a visit tells one almost nothing about whether its PSF is aberrated,
-and PSFs in the HIGH and VERY HIGH tiers are found at all seeing values, including the
-best.
+% We do note a real, if weak, effect in the post-DP2 panel, where the median score falls by a
+% factor of $2.6$ between $0.8\arcsec$ and $1.5\arcsec$. This is not a dilution of the score
+% by atmospheric power entering its denominator. The denominator is almost entirely the
+% lowest-order term: $b_{00}^2$ carries a median $99.3\%$ of the total shapelet power in both
+% epochs, because the PSF is close to a Gaussian of the fitted scale. Since $b_{00}$ is
+% proportional to the flux, and our stamps are normalised to unit flux
+% (Section~\ref{data:stamps}), dividing by the total power amounts to little more than a flux
+% normalisation, and leaves no appreciable atmospheric term for a larger PSF to inflate.
+% Consistent with this, the un-normalised odd-$m$ power falls over the same FWHM range by a
+% factor of $0.41$ in post-DP2, against $0.38$ for the score itself. Any suppression of the
+% score in poor seeing therefore acts on the odd-$m$ power itself, through the convolution of
+% the optical asymmetry with a broader atmospheric kernel, and not through the normalisation.
 
-We do note a real, if weak, effect in the post-DP2 panel, where the median score falls by a
-factor of $2.6$ between $0.8\arcsec$ and $1.5\arcsec$. This is not a dilution of the score
-by atmospheric power entering its denominator. The denominator is almost entirely the
-lowest-order term: $b_{00}^2$ carries a median $99.3\%$ of the total shapelet power in both
-epochs, because the PSF is close to a Gaussian of the fitted scale. Since $b_{00}$ is
-proportional to the flux, and our stamps are normalised to unit flux
-(Section~\ref{data:stamps}), dividing by the total power amounts to little more than a flux
-normalisation, and leaves no appreciable atmospheric term for a larger PSF to inflate.
-Consistent with this, the un-normalised odd-$m$ power falls over the same FWHM range by a
-factor of $0.41$ in post-DP2, against $0.38$ for the score itself. Any suppression of the
-score in poor seeing therefore acts on the odd-$m$ power itself, through the convolution of
-the optical asymmetry with a broader atmospheric kernel, and not through the normalisation.
-
-Part of the trend is also a confound between seeing and the state of the optics. Post-DP2
-covers a period of active work on the telescope, and the intervals with the most aberrated
-PSFs happened also to be intervals of good seeing (Section~\ref{results:monitoring}).
-Stratifying by night and by band removes both the slow drift of the optics and the tendency
-of the redder bands to have better seeing and higher scores at the same time. Within those
-strata the correlation reverses sign: over (night, band) strata containing at least $200$
-PSFs, the median Spearman coefficient is $+0.253$ in DP2, positive in $81\%$ of strata, and
-$+0.045$ in post-DP2, positive in $57\%$.
+% Part of the trend is also a confound between seeing and the state of the optics. Post-DP2
+% covers a period of active work on the telescope, and the intervals with the most aberrated
+% PSFs happened also to be intervals of good seeing (Section~\ref{results:monitoring}).
+% Stratifying by night and by band removes both the slow drift of the optics and the tendency
+% of the redder bands to have better seeing and higher scores at the same time. Within those
+% strata the correlation reverses sign: over (night, band) strata containing at least $200$
+% PSFs, the median Spearman coefficient is $+0.253$ in DP2, positive in $81\%$ of strata, and
+% $+0.045$ in post-DP2, positive in $57\%$.
 
 The two AOS metrics behave very differently from each other, and understanding why is
-instructive. The score correlates \emph{positively} with \texttt{aos\_fwhm}
+instructive. The shapelet score correlates \emph{positively} with \texttt{aos\_fwhm}
 ($\rho_{\rm s} = +0.376$ in DP2 and $+0.345$ in post-DP2) but \emph{negatively} with
 \texttt{donut\_blur\_fwhm} ($-0.292$ and $-0.496$). The negative sign is at first sight
 puzzling, since a larger donut blur should indicate a larger wavefront error and therefore
