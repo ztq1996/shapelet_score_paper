@@ -877,8 +877,8 @@ each band using the colour scheme of Figure~\ref{fig:dist}.}
 \label{conclusion:0}
 
 We build a PSF image-quality metric call shapelet score for the Rubin Observatory sensitive to the
-asymmetric optical aberrations which can monitor the non-gaussian non-atmospheric piece of the PSF. We measured them for $1{,}949{,}189$
-raft-stacked PSFs from $94{,}422$ LSSTCam visits spanning 2025 April to 2026 July. Our main
+asymmetric optical aberrations which can monitor the non-gaussian non-atmospheric piece of the PSF. 
+We measured them for LSSTCam visits spanning 2025 April to 2026 July. Our main
 findings are as follows.
 
 \begin{enumerate}
@@ -889,7 +889,7 @@ findings are as follows.
   \item \textbf{The shapelet score is close to independent of PSF size.} We find no appreciable correlation with the measured FWHM in any band or epoch. However, the shapelet score correlates with AOS FWHM and anti-correlates with the atmospheric PSF. 
   \item \textbf{Agreeing with moment scores} The shapelet and third-order moment scores correlate at  $\rho_{\rm s} = +0.923$ over matched measurements, with a near-proportional relation
         $\smom \approx 3.2\,\sshape$ across all six bands.
-  \item \textbf{The score tracks real optical aberration.} The shapelet score correlates with the optical aberration measured from the AOS corner sensors. Specifically, it correlates with the product of defocus and module of coma/trefoil; it also correlates with field spread of coma and magnitude of trefoil moderately. 
+  \item \textbf{The score tracks real optical aberration.} The shapelet score correlates with the optical aberration measured from the AOS corner sensors. Specifically, it correlates with the product of defocus and module of coma/trefoil; it also correlates with the field spread of coma and magnitude of trefoil moderately. 
   \item \textbf{The score is a practical nightly monitor.} The percentage of visits with a HIGH shapelet score is a good instrument to be a nightly image quality metric, and is also a long-term image quality monitor. We are also to clearly spot an improvement in image quality after mid-April 2026 from the nightly shapelet score chart. 
 \end{enumerate}
 
@@ -897,26 +897,19 @@ Several caveats apply. Our PSFs are raft-level stacks drawn from a single detect
 so the scores are insensitive to aberration varying within a raft and represent one field
 position per raft rather than a raft average. The score is also conservative in poor
 atmospheric seeing (Section~\ref{results:fwhm}), since a broader atmospheric kernel
-suppresses the odd-$m$ power that the score measures. The tier boundaries are round numbers justified only against
+suppresses the odd-$m$ power that the score measures. 
+The tier boundaries are round numbers justified only against
 measured percentiles and visual inspection, with no input from any downstream science
 requirement. We also caution that apparent correlations
 between the score and slowly varying observing conditions are easily confounded with the
-state of the optics, which itself varies on month timescales: an anticorrelation with the
-wind speed that is clear when visits are pooled ($\rho_{\rm s} = -0.34$ in post-DP2)
+state of the optics, which itself varies on month timescales: for example, an anticorrelation
+with the wind speed that is clear when visits are pooled ($\rho_{\rm s} = -0.34$ in post-DP2)
 vanishes within individual nights ($\rho_{\rm s} = -0.02$), because the most aberrated
 months happened to be the calmest.
 
-Several directions follow naturally. The most important is to quantify the impact of a
-shapelet-score cut on weak-lensing systematics directly, through the $\rho$-statistics and
-the two-point shear correlation function. This turn the score from a monitoring
-metric into a calibrated selection criterion.  The score is
-already computed by the LSST Science Pipelines and published in the
-\texttt{DetectorVisitProcessingSummary} table \cite{SDMSchemas}, in the two variants
-described in Section~\ref{method:shapelet_score}. The \texttt{shapeletsOnlyIqScore} variant
-is the closer analogue of the score defined here, although the mode sets still differ in
-detail. Finally, applying the score per detector rather than per raft would map
-the field dependence of the aberrations directly.
-
+For future directions, we should quantify the impact of a shapelet-score cut on weak-lensing systematics directly, through the $\rho$-statistics and the two-point shear correlation function. 
+Applying the score per detector rather than per raft would map the field dependence of the aberrations directly.
+Finally, the shapelet scores should be used as a long-term monitor of the LSST PSF,  as the observatory pushes towards better image quality. 
 
 % ============================================================================
 \acknowledgments
