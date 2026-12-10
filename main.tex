@@ -50,9 +50,9 @@ John Franklin Crenshaw\supit{j}, Cyrille Doux\supit{k}, Claire-Alice Hebert\supi
 Mike Jarvis\supit{m}, Arun Kannawadi\supit{n,d}, Craig Lage\supit{o},
 Katherine Laliotis\supit{p}, Pierre-Fran\c{c}ois L\'{e}get\supit{d}, Robert H. Lupton\supit{d},
 Sean Patrick MacBride\supit{q}, Rachel Mandelbaum\supit{r}, Guillem Megias Homar\supit{s},
-Joshua E. Meyers\supit{t}, Andr\'{e}s Alejandro Plazas Malag\'{o}n\supit{b,t}, Phil Puxley\supit{u},
+Joshua E. Meyers\supit{t}, Nirav Nemali\supit{h}, Andr\'{e}s Alejandro Plazas Malag\'{o}n\supit{b,t}, Phil Puxley\supit{u},
 Aaron Roodman\supit{t}, Eli S. Rykoff\supit{t}, Theo Schutt\supit{t}, Erin Scott Sheldon\supit{l},
-Sandrine Thomas\supit{e}, Elana K. Urbach\supit{v}%
+Sandrine Thomas\supit{e}, Elana K. Urbach\supit{v}, Jinshuo Zhang\supit{h}%
 }
 
 
@@ -98,6 +98,8 @@ We present the \emph{shapelet score} as a metric to detect exactly those visits 
 which are blind to second-moment-based metrics. Decomposing each PSF into polar shapelets, we
 show on simulated point-symmetric atmospheric PSFs that the coefficients with odd spin $m$
 vanish, while the even-$m$ coefficients absorb all the atmospheric variation. 
+With a realistic simulation of the atmospheric turbulence at the Rubin site, we further
+verify that the atmospheric PSF produces shapelet scores far below those measured in the data.
 We define the \emph{shapelet score} as the odd-$m$ fraction of shapelet power.
 We confirm by eye that the shapelet score has excellent discriminating power for severely asymmetric PSFs. 
 We measure the shapelet score on for $\approx 2$ million raft-stacked PSFs from $\approx 100,000$ LSSTCam visits taken between 2025 April and 2026 July. 
@@ -171,10 +173,11 @@ the two-dimensional quantum harmonic oscillator
 \cite{Refregier2003, MasseyRefregier2005, BernsteinJarvis2002}, and propose the
 \emph{shapelet score}, defined as the fraction of the total shapelet power carried by the
 modes with odd spin $m$. Those modes vanish identically for any point-symmetric
-profile, so the score responds only to asymmetry in the image. We use a simulated
-population of atmospheric PSFs, spanning a realistic range of size, ellipticity and radial
-profile shape, to show that the score is decoupled from the atmospheric component of the
-PSF.
+profile, so the score responds only to asymmetry in the image. We use a simple simulated
+population of point-symmetric atmospheric PSFs, spanning a realistic range of size,
+ellipticity and radial profile shape, to motivate the score, and a realistic simulation of
+the atmospheric turbulence at the Rubin site to verify that the score is insensitive to the
+atmospheric component of the PSF.
 
 We measure the shapelet score for $1{,}949{,}189$ raft-stacked PSFs drawn from $94{,}422$
 LSSTCam visits spanning April 2025 to July 2026, covering both the Data Preview 2 (DP2) \cite{DP2} 
@@ -192,7 +195,8 @@ in use.
 
 The paper is organized as follows. Section~\ref{data:0} describes the LSSTCam data and the
 auxiliary catalogs. Section~\ref{method:0} defines the shapelet formalism, presents the
-atmospheric simulation that motivates the mode selection, and defines both scores.
+atmospheric simulations that motivate the mode selection and verify that the score is
+insensitive to the atmosphere, and defines both scores.
 Section~\ref{results:0} presents the measured distributions, validates the scores visually
 and against the higher-order moments, and demonstrates their behaviour as a function of
 observing conditions and of time. We conclude in Section~\ref{conclusion:0}.
@@ -307,10 +311,11 @@ Section~\ref{results:fwhm}.
 \label{method:0}
 
 In this section we define the shapelet score. In Section~\ref{method:shapelet} we describe
-the shapelet decomposition of the PSF. In Section~\ref{method:atm} we present a simple
-atmospheric PSF simulation and show that the odd-$m$ shapelet coefficients are insensitive
-to the atmosphere, which motivates the definition of the score in
-Section~\ref{method:shapelet_score}. In Section~\ref{method:moment_score} we define a
+the shapelet decomposition of the PSF. In Section~\ref{method:atm} we present two
+atmospheric PSF simulations: a simple point-symmetric one, which shows that the odd-$m$
+shapelet coefficients are insensitive to the atmosphere and motivates the definition of the
+score in Section~\ref{method:shapelet_score}, and a realistic one, which verifies that the
+shapelet score of a realistic atmospheric PSF is negligible compared with the real data. In Section~\ref{method:moment_score} we define a
 complementary moment score that goes with the shapelet score, built from the third-order
 adaptive moments of the same stars. In Section~\ref{method:tiers} we reduce the score to
 four quality tiers, and validate those tiers directly against example PSF stamps.
@@ -371,8 +376,15 @@ modes to be the ones sensitive to the non-atmospheric, non-Gaussian content of t
 \subsection{Atmosphere-insensitive shapelet modes}
 \label{method:atm}
 
-In this section, we use a simple image simulation to demonstrate which shapelet
-coefficients are insensitive to the atmospheric PSF.
+In this section, we use two image simulations of the atmospheric PSF. In
+Section~\ref{method:atm_simple}, we use a simple simulation of point-symmetric atmospheric
+PSFs to demonstrate which shapelet coefficients are insensitive to the atmospheric PSF,
+which motivates the definition of the score. In Section~\ref{method:atm_psfws}, we use a
+realistic simulation of the atmospheric turbulence to verify that the shapelet score is
+insensitive to the atmospheric PSF.
+
+\subsubsection{Point-symmetric atmospheric PSFs}
+\label{method:atm_simple}
 
 We generate $1000$ realisations of an atmospheric PSF, each the sum of two Moffat profiles
 with independently drawn parameters: FWHM uniform on $[0.5, 1.2]\arcsec$, Moffat $\beta$
@@ -402,6 +414,82 @@ deviation of each coefficient across realisations, on a logarithmic scale, and a
 by mode class: orange for the odd-$m$, $n \geq 3$ modes that enter the score, blue for the
 $n = 1$ centroid modes, grey for even-$m$ modes; the orange shading marks the score modes.}
 \label{fig:atm}
+\end{figure}
+
+\subsubsection{Realistic atmospheric PSFs}
+\label{method:atm_psfws}
+
+The point-symmetric profiles of Section~\ref{method:atm_simple} are an idealisation. In a
+real exposure, the light passes through turbulent layers that drift across the aperture
+with the wind, and over a finite exposure time the resulting speckle pattern does not
+average out completely. A realistic atmospheric PSF can therefore keep a small residual
+asymmetry, and with it a small but non-zero odd-$m$ power. In this section, we verify with
+a realistic simulation that this residual is negligible compared with the shapelet scores
+we measure in the real data.
+
+We use the open-source \textsc{psf-weather-station} package \cite{Hebert2024} to generate
+$100$ independent realistic atmospheres. For each atmosphere, \textsc{psf-weather-station}
+draws the wind speed, wind direction and relative turbulence strength of six atmospheric
+layers from weather-forecast reanalysis data and site telemetry at Cerro Pach\'on, and we
+build the corresponding \textsc{GalSim} \cite{Rowe2015} phase screens. The overall
+turbulence strength is set to reproduce a zenith seeing at $500$\,nm drawn from a
+log-normal distribution with median $0.7\arcsec$, clipped to $[0.4, 1.4]\arcsec$, and
+the outer scale is drawn from a truncated log-normal distribution centred on $25$\,m; the
+airmass ranges from $1.0$ to $1.4$. We simulate $30$\,s $i$-band exposures through an
+$8.36$\,m aperture with a central obscuration of $0.61$, by photon shooting with $10^6$
+photons per star. The simulation contains the atmosphere only, with no optical aberration
+and no instrumental blur. The simulated PSFs have FWHM between $0.48\arcsec$ and
+$1.30\arcsec$, with a median of $0.73\arcsec$.
+
+For each atmosphere, we place $50$ stars at random positions on a single detector, each with
+a random sub-pixel position, and process them in the same way as the real data
+(Section~\ref{data:stamps}): we cut a $51\times51$ pixel stamp around each star at its
+centroid rounded to the nearest pixel, normalise each stamp to unit flux, average the
+stamps, and fit the stack with the shapelet decomposition of
+Section~\ref{method:shapelet}. Each simulated stack is therefore the counterpart of one
+raft-stacked PSF in the real data. As a control, we repeat the same procedure with a
+point-symmetric long-exposure von K\'arm\'an profile with the same turbulence strength and
+outer scale, shot with the same number of photons. The control has no asymmetry by
+construction, so its score measures only the image noise of the stack, i.e.\ the photon
+noise and the imperfect sub-pixel registration of the stacked stamps.
+
+In Figure~\ref{fig:psfws_atm}, we show the shapelet score of the $100$ simulated
+atmospheric stacks and of the $100$ control stacks, compared with the real $i$-band
+distribution. The control has a median score of $4.3\times10^{-6}$, which is the floor set
+by image noise. The realistic atmosphere has a median score of $1.0\times10^{-5}$, only a
+factor of $2.4$ above the control, so the residual asymmetry of a $30$\,s atmospheric PSF
+is of the same order as the image noise. None of the $100$ atmospheres reaches the
+LOW/MEDIUM tier boundary of $0.002$ (Section~\ref{method:tiers}); the largest score is
+$1.3\times10^{-4}$, $6\%$ of that boundary. By comparison, the real $i$-band median is
+$4.0\times10^{-4}$ in DP2 and $4.9\times10^{-4}$ in post-DP2, a factor of $39$ and $48$
+above the simulated atmospheric median and about two orders of magnitude above the
+control, and only $0.2\%$ and $0.3\%$ of the real stacks score below the simulated
+atmospheric median. We conclude that the shapelet scores measured in the real data are
+almost certainly not produced by image noise or by the atmospheric PSF, but by genuine
+asymmetry in the PSF, and that the simulated distributions set a floor below which a
+measured score cannot be attributed to optical asymmetry.
+
+We note that the tail of the simulated atmospheric distribution reaches into the low end of
+the real distribution: $21\%$ of the DP2 and $18\%$ of the post-DP2 $i$-band stacks score
+below the largest simulated value, so the atmosphere may contribute to the score of the
+cleanest PSFs within the LOW tier. We also note that the simulated stars carry $10^6$
+photons each and no sky background, so the image-noise floor of the real stacks is likely
+higher than that of the control, and that we simulate the $i$ band only.
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=0.68\textwidth]{psfws_atm_score.pdf}
+\end{center}
+\caption{Shapelet score of realistic, atmosphere-only PSFs. The filled orange histogram
+shows $100$ simulated $30$\,s $i$-band atmospheres generated with
+\textsc{psf-weather-station}, each a stack of $50$ stars processed in the same way as the
+real data. The slate-blue step histogram shows the point-symmetric von K\'arm\'an control
+with the same photon count, whose score is image noise only. The dark grey and green step
+histograms show the real $i$-band raft-stacked PSFs in DP2 and post-DP2. The dotted
+vertical lines mark the tier boundaries at $\sshape = 0.002$ (green), $0.005$ (orange)
+and $0.02$ (red). Each histogram is normalised to unit sum; note the logarithmic
+horizontal axis.}
+\label{fig:psfws_atm}
 \end{figure}
 
 \subsection{The shapelet score}
@@ -881,7 +969,12 @@ findings are as follows.
   \item \textbf{Odd-$m$ shapelet modes are blind to the atmosphere.} In a simulation
         of $1000$ point-symmetric atmospheric PSFs, every odd-$m$ coefficient are essentially zero,  while the even-$m$ coefficients are sensitive to the atmospheric PSF. This follows from symmetry
         rather than the atmosphere model: any profile with
-        $I(r,\theta) = I(r,\theta+\pi)$ has identically zero odd-$m$ power.
+        $I(r,\theta) = I(r,\theta+\pi)$ has identically zero odd-$m$ power. In a
+        realistic simulation of $100$ atmospheres with \textsc{psf-weather-station}, the
+        stacked shapelet score has a median of $1.0\times10^{-5}$, within a factor of $2.4$
+        of an image-noise-only control and a factor of $39$--$48$ below the real $i$-band
+        median, so the scores we measure come from genuine PSF asymmetry rather than from
+        the atmosphere.
   \item \textbf{The shapelet score is close to independent of PSF size.} We find no appreciable correlation with the measured FWHM in any band or epoch. However, the shapelet score correlates with AOS FWHM and anti-correlates with the atmospheric PSF. 
   \item \textbf{Agreeing with moment scores} The shapelet and third-order moment scores correlate at  $\rho_{\rm s} = +0.923$ over matched measurements, with a near-proportional relation
         $\smom \approx 3.2\,\sshape$ across all six bands.
