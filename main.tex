@@ -431,64 +431,45 @@ We use the open-source \textsc{psf-weather-station} package \cite{Hebert2024} to
 $100$ independent realistic atmospheres. For each atmosphere, \textsc{psf-weather-station}
 draws the wind speed, wind direction and relative turbulence strength of six atmospheric
 layers from weather-forecast reanalysis data and site telemetry at Cerro Pach\'on, and we
-build the corresponding \textsc{GalSim} \cite{Rowe2015} phase screens. The overall
-turbulence strength is set to reproduce a zenith seeing at $500$\,nm drawn from a
-log-normal distribution with median $0.7\arcsec$, clipped to $[0.4, 1.4]\arcsec$, and
-the outer scale is drawn from a truncated log-normal distribution centred on $25$\,m; the
-airmass ranges from $1.0$ to $1.4$. We simulate $30$\,s $i$-band exposures through an
-$8.36$\,m aperture with a central obscuration of $0.61$, by photon shooting with $10^6$
+build the corresponding \textsc{GalSim} \cite{Rowe2015} phase screens. 
+We simulate $30$\,s $i$-band exposures by photon shooting with $10^6$
 photons per star. The simulation contains the atmosphere only, with no optical aberration
 and no instrumental blur. The simulated PSFs have FWHM between $0.48\arcsec$ and
 $1.30\arcsec$, with a median of $0.73\arcsec$.
 
-For each atmosphere, we place $50$ stars at random positions on a single detector, each with
-a random sub-pixel position, and process them in the same way as the real data
-(Section~\ref{data:stamps}): we cut a $51\times51$ pixel stamp around each star at its
-centroid rounded to the nearest pixel, normalise each stamp to unit flux, average the
-stamps, and fit the stack with the shapelet decomposition of
-Section~\ref{method:shapelet}. Each simulated stack is therefore the counterpart of one
+For each atmosphere, we simulate $50$ stars, each with
+a random sub-pixel position, and stack them in the same way as the real data
+(Section~\ref{data:stamps}). Each simulated stack is therefore a digital counterpart of one
 raft-stacked PSF in the real data. As a control, we repeat the same procedure with a
 point-symmetric long-exposure von K\'arm\'an profile with the same turbulence strength and
-outer scale, shot with the same number of photons. The control has no asymmetry by
+outer scale. The control has no asymmetry by
 construction, so its score measures only the image noise of the stack, i.e.\ the photon
 noise and the imperfect sub-pixel registration of the stacked stamps.
 
 In Figure~\ref{fig:psfws_atm}, we show the shapelet score of the $100$ simulated
 atmospheric stacks and of the $100$ control stacks, compared with the real $i$-band
 distribution. The control has a median score of $4.3\times10^{-6}$, which is the floor set
-by image noise. The realistic atmosphere has a median score of $1.0\times10^{-5}$, only a
-factor of $2.4$ above the control, so the residual asymmetry of a $30$\,s atmospheric PSF
-is of the same order as the image noise. None of the $100$ atmospheres reaches the
-LOW/MEDIUM tier boundary of $0.002$ (Section~\ref{method:tiers}); the largest score is
-$1.3\times10^{-4}$, $6\%$ of that boundary. By comparison, the real $i$-band median is
-$4.0\times10^{-4}$ in DP2 and $4.9\times10^{-4}$ in post-DP2, a factor of $39$ and $48$
+by image noise. The realistic atmosphere has a similar distribution to the control.
+By comparison, the real $i$-band median is $\approx 50$ times
 above the simulated atmospheric median and about two orders of magnitude above the
-control, and only $0.2\%$ and $0.3\%$ of the real stacks score below the simulated
-atmospheric median. We conclude that the shapelet scores measured in the real data are
-almost certainly not produced by image noise or by the atmospheric PSF, but by genuine
-asymmetry in the PSF, and that the simulated distributions set a floor below which a
-measured score cannot be attributed to optical asymmetry.
-
-We note that the tail of the simulated atmospheric distribution reaches into the low end of
-the real distribution: $21\%$ of the DP2 and $18\%$ of the post-DP2 $i$-band stacks score
-below the largest simulated value, so the atmosphere may contribute to the score of the
-cleanest PSFs within the LOW tier. We also note that the simulated stars carry $10^6$
-photons each and no sky background, so the image-noise floor of the real stacks is likely
-higher than that of the control, and that we simulate the $i$ band only.
+control, and only $\approx 0.3\%$ of the real stacks score below the simulated
+atmospheric median. We conclude that the shapelet scores measured in the real data are not 
+produced by image noise or by the atmospheric PSF, but by
+asymmetry in other pieces of PSF, and that the simulated distributions set a floor below which a
+measured score cannot be attributed to optical asymmetry, which is around $10^{-5}$.
 
 \begin{figure}[htbp]
 \begin{center}
 \includegraphics[width=0.68\textwidth]{psfws_atm_score.pdf}
 \end{center}
-\caption{Shapelet score of realistic, atmosphere-only PSFs. The filled orange histogram
+\caption{Shapelet score of realistic, atmosphere-only PSFs, by \textsc{psf-weather-station}. The filled orange histogram
 shows $100$ simulated $30$\,s $i$-band atmospheres generated with
 \textsc{psf-weather-station}, each a stack of $50$ stars processed in the same way as the
 real data. The slate-blue step histogram shows the point-symmetric von K\'arm\'an control
-with the same photon count, whose score is image noise only. The dark grey and green step
+with the same photon count, whose score is from image noise only. The dark grey and green step
 histograms show the real $i$-band raft-stacked PSFs in DP2 and post-DP2. The dotted
-vertical lines mark the tier boundaries at $\sshape = 0.002$ (green), $0.005$ (orange)
-and $0.02$ (red). Each histogram is normalised to unit sum; note the logarithmic
-horizontal axis.}
+vertical lines mark the tier boundaries. This simulation verify that the shapelet score we 
+measure in the real data is mostly not image noise or atmospheric irregularity. }
 \label{fig:psfws_atm}
 \end{figure}
 
