@@ -553,6 +553,19 @@ its shapelet reconstruction. For LOW and VERY HIGH we show the extremes of the d
 and for the two intermediate tiers PSFs near the geometric midpoint, so that the figure
 spans the full visual range of the metric.
 
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=\textwidth]{tier_gallery.pdf}
+\end{center}
+\caption{Example $i$-band raft-stacked PSF stamps from each quality tier, one tier per row,
+from the DP2 sample. Each pair shows the stacked star image, marked \textit{Data}, next to
+its $n \le 6$ shapelet reconstruction, marked \textit{Shapelet}. 
+The annotation gives the shapelet score $S_{\rm sh}$, the moment score
+$S_{\rm mom}$ and the FWHM in arcseconds. The asymmetry visible by eye correlates with the
+shapelet score, and the shapelet reconstruction matches the data closely in every example.}
+\label{fig:gallery}
+\end{figure}
+
 The progression is clear by eye. LOW-tier stamps are round and compact; MEDIUM-tier stamps
 show mild asymmetric elongation; HIGH-tier stamps display an unmistakable comatic profile, a displaced,
 asymmetric core with a one-sided flare; and VERY HIGH-tier stamps are strongly aberrated,
@@ -567,19 +580,6 @@ HIGH. Since the moment score shares no machinery with the shapelet fit, this ord
 non-trivial consistency check. The annotated FWHM values, by contrast, are interleaved
 across tiers, which matches the result of
 Section~\ref{results:fwhm} that PSF size and PSF asymmetry are close to independent.
-
-\begin{figure}[htbp]
-\begin{center}
-\includegraphics[width=\textwidth]{tier_gallery.pdf}
-\end{center}
-\caption{Example $i$-band raft-stacked PSF stamps from each quality tier, one tier per row,
-from the DP2 sample. Each pair shows the stacked star image, marked \textit{Data}, next to
-its $n \le 6$ shapelet reconstruction, marked \textit{Shapelet}. 
-The annotation gives the shapelet score $S_{\rm sh}$, the moment score
-$S_{\rm mom}$ and the FWHM in arcseconds. The asymmetry visible by eye correlates with the
-shapelet score, and the shapelet reconstruction matches the data closely in every example.}
-\label{fig:gallery}
-\end{figure}
 
 
 % ============================================================================
@@ -603,19 +603,15 @@ distribution is broad and strongly right-skewed: it peaks near $S_{\rm shapelet}
 10^{-4}$ and extends over more than two orders of magnitude, with a long tail above
 $10^{-2}$.
 
-The distributions are similar in all six bands but shift systematically to higher scores
-with wavelength. Two plausible contributions, which we do not attempt to separate here, are
-that the redder bands see better seeing, so a fixed optical aberration represents a larger
-fraction of the total PSF power, and that the $u$ band has the fewest and faintest stars per
-stamp, so its scores are the most affected by noise. Comparing epochs, post-DP2 has modestly
-higher medians in $u$, $i$, $z$ and $y$. However, we caution against reading the
-shift in the median as a simple degradation, since post-DP2 covers a period of active work on
-the telescope optics, and Section~\ref{results:monitoring} shows that the elevated scores are
-concentrated in 2026 January to March.
-
-The measured distributions motivate the tier boundaries of Section~\ref{method:tiers}. The
-last four columns of Table~\ref{tab:percentiles} give the resulting tier occupancy of each
-band in each epoch.
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=\textwidth]{score_distribution.pdf}
+\end{center}
+\caption{Distribution of the shapelet score for the DP2 epoch (left panel) and the post-DP2
+epoch (right panel). Each coloured step histogram is one band. Grey dashed vertical lines
+mark the tier boundaries at $S_{\rm shapelet} = 0.002$, $0.005$ and $0.02$.}
+\label{fig:dist}
+\end{figure}
 
 \begin{table}[htbp]
 \caption{Percentiles of the shapelet score and tier occupancy, by band and epoch. $N$ is the
@@ -650,15 +646,19 @@ Band & $N$ & P50 & P80 & P95 & P99 & LOW & MED & HIGH & V.\,HIGH \\
 \end{center}
 \end{table}
 
-\begin{figure}[htbp]
-\begin{center}
-\includegraphics[width=\textwidth]{score_distribution.pdf}
-\end{center}
-\caption{Distribution of the shapelet score for the DP2 epoch (left panel) and the post-DP2
-epoch (right panel). Each coloured step histogram is one band. Grey dashed vertical lines
-mark the tier boundaries at $S_{\rm shapelet} = 0.002$, $0.005$ and $0.02$.}
-\label{fig:dist}
-\end{figure}
+The distributions are similar in all six bands but shift systematically to higher scores
+with wavelength. Two plausible contributions, which we do not attempt to separate here, are
+that the redder bands see better seeing, so a fixed optical aberration represents a larger
+fraction of the total PSF power, and that the $u$ band has the fewest and faintest stars per
+stamp, so its scores are the most affected by noise. Comparing epochs, post-DP2 has modestly
+higher medians in $u$, $i$, $z$ and $y$. However, we caution against reading the
+shift in the median as a simple degradation, since post-DP2 covers a period of active work on
+the telescope optics, and Section~\ref{results:monitoring} shows that the elevated scores are
+concentrated in 2026 January to March.
+
+The measured distributions motivate the tier boundaries of Section~\ref{method:tiers}. The
+last four columns of Table~\ref{tab:percentiles} give the resulting tier occupancy of each
+band in each epoch.
 
 \subsection{Dependence on PSF size}
 \label{results:fwhm}
@@ -671,6 +671,21 @@ Figure~\ref{fig:fwhm} we show the scatter of the shapelet score against all thre
 epochs, with all six bands pooled. We note that the two AOS quantities are per visit, so
 every raft of a visit carries the same value, whereas the measured FWHM is that stamp's
 own.
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=\textwidth]{score_vs_fwhm.pdf}
+\end{center}
+\caption{Shapelet score against three measures of PSF size, for DP2 (top row) and post-DP2
+(bottom row): the measured PSF FWHM (left column), the AOS FWHM (middle column) and the
+donut-blur FWHM (right column). All six bands are pooled. The greyscale shows the number of
+raft-stacked PSFs per bin on a logarithmic scale, the solid orange line is the running
+median and the dashed orange lines the $5$th and $95$th percentiles. Horizontal dotted lines
+mark the tier boundaries: green for MEDIUM ($0.002$), orange for HIGH ($0.005$) and red for
+VERY HIGH ($0.02$). The Spearman rank correlation is quoted in each panel where it reaches
+$|\rho_{\rm s}| = 0.25$, and marked ``no appr.\ corr.'' otherwise.}
+\label{fig:fwhm}
+\end{figure}
 
 We find no appreciable correlation between the score and the measured PSF FWHM in either
 epoch, with a Spearman coefficient of $\rho_{\rm s} = -0.043$ in DP2 and a slight anti-correlation of $-0.232$ in
@@ -715,21 +730,6 @@ $-0.401$ and $-0.476$ for \texttt{donut\_blur\_fwhm}. We note that the shapelet 
 therefore conservative in poor seeing, and that comparing scores across nights of very
 different seeing will understate the aberration on the worse-seeing nights.
 
-\begin{figure}[htbp]
-\begin{center}
-\includegraphics[width=\textwidth]{score_vs_fwhm.pdf}
-\end{center}
-\caption{Shapelet score against three measures of PSF size, for DP2 (top row) and post-DP2
-(bottom row): the measured PSF FWHM (left column), the AOS FWHM (middle column) and the
-donut-blur FWHM (right column). All six bands are pooled. The greyscale shows the number of
-raft-stacked PSFs per bin on a logarithmic scale, the solid orange line is the running
-median and the dashed orange lines the $5$th and $95$th percentiles. Horizontal dotted lines
-mark the tier boundaries: green for MEDIUM ($0.002$), orange for HIGH ($0.005$) and red for
-VERY HIGH ($0.02$). The Spearman rank correlation is quoted in each panel where it reaches
-$|\rho_{\rm s}| = 0.25$, and marked ``no appr.\ corr.'' otherwise.}
-\label{fig:fwhm}
-\end{figure}
-
 \subsection{Link to optical aberration}
 \label{results:optics}
 
@@ -755,6 +755,23 @@ since the score responds to asymmetric aberration.
 % four field positions, all outside the science rafts on which the score is measured, so the
 % four-point spread is a crude proxy for the true field dependence and we expect it to
 % dilute these correlations substantially.
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=\textwidth]{score_vs_zernike.pdf}
+\end{center}
+\caption{The shapelet score against the AOS corner wavefront Zernikes, for the DP2 epoch.
+\textit{Left:} Spearman rank correlation between the visit-median shapelet score and each
+aberration, used as the peak-to-peak field spread of the signed coefficients across the
+four corner sensors (blue) and as the magnitude averaged over the four corners (orange).
+The two components of astigmatism, coma and trefoil are combined in quadrature, and $m$ is
+the azimuthal order of the aberration. The green bars are the products of the defocus
+magnitude with the coma and trefoil magnitudes. \textit{Right:} the visit-median score
+against the defocus magnitude $|z_4|$, with the number of visits per bin on a logarithmic
+greyscale, the running median in orange, and the MEDIUM and HIGH tier boundaries as dotted
+lines.}
+\label{fig:zernike}
+\end{figure}
 
 Looking at the correlation to magnitudes, the defocus is the most correlated Zernike coefficient. 
 Interestingly, coma is the strongest aberration in field spread and the weakest in magnitude.
@@ -827,23 +844,6 @@ $|z_4|\,|{\rm coma}|$ and $|z_4|\,|{\rm trefoil}|$.
 % \end{center}
 % \end{table}
 
-\begin{figure}[htbp]
-\begin{center}
-\includegraphics[width=\textwidth]{score_vs_zernike.pdf}
-\end{center}
-\caption{The shapelet score against the AOS corner wavefront Zernikes, for the DP2 epoch.
-\textit{Left:} Spearman rank correlation between the visit-median shapelet score and each
-aberration, used as the peak-to-peak field spread of the signed coefficients across the
-four corner sensors (blue) and as the magnitude averaged over the four corners (orange).
-The two components of astigmatism, coma and trefoil are combined in quadrature, and $m$ is
-the azimuthal order of the aberration. The green bars are the products of the defocus
-magnitude with the coma and trefoil magnitudes. \textit{Right:} the visit-median score
-against the defocus magnitude $|z_4|$, with the number of visits per bin on a logarithmic
-greyscale, the running median in orange, and the MEDIUM and HIGH tier boundaries as dotted
-lines.}
-\label{fig:zernike}
-\end{figure}
-
 \subsection{Nightly observatory monitoring}
 \label{results:monitoring}
 
@@ -852,24 +852,6 @@ monitor. Figure~\ref{fig:timeseries} shows the visit-median score for all $92{,}
 (visit, band) combinations over the full $246$-night baseline from 2025 April 24 to 2026 July
 13, and Figure~\ref{fig:nightly} reduces the same data to one bar per night, the fraction of
 raft-stacked PSFs in each quality tier.
-
-% The score varies strongly and coherently from night to night. 
-% Pooling all bands, the
-% fraction of PSFs in the HIGH or VERY HIGH tiers has a median over nights of $2.2\%$, but a
-% $10$th-to-$90$th percentile range of $0.0\%$ to $15.6\%$. 
-% The worst night, 2026 March 13, has $28.9\%$ of its PSFs above the HIGH threshold, a factor of $13.1$ above the median night,
-% while several nights have none at all. This shows that the shapelet score has a high
-% dynamic range from night to night.
-
-We can notice some visible trend in the nightly overview. 
-Splitting the post-DP2 period at 2026 April 15, the average
-falls from $7.8\%$ over the $62$ nights from January to mid-April to $1.2\%$ over the $54$
-nights that follow, and the nightly median falls from $6.0\%$ to $0.4\%$. 
-This suggests a dramatic improvement in image quality after mid April 2026. 
-These improvement are likely attributed to image-quality engineering during that period. 
-What Figure~\ref{fig:nightly} also establishes is that the shapelet score responds on
-the timescales on which the optical system actually changes, and with enough contrast to
-separate good periods from bad ones.
 
 \begin{figure}[htbp]
 \begin{center}
@@ -901,6 +883,24 @@ Note that the vertical axis stops at $0.7$, and that all six bands are pooled.}
 \label{fig:nightly}
 \end{figure}
 
+% The score varies strongly and coherently from night to night. 
+% Pooling all bands, the
+% fraction of PSFs in the HIGH or VERY HIGH tiers has a median over nights of $2.2\%$, but a
+% $10$th-to-$90$th percentile range of $0.0\%$ to $15.6\%$. 
+% The worst night, 2026 March 13, has $28.9\%$ of its PSFs above the HIGH threshold, a factor of $13.1$ above the median night,
+% while several nights have none at all. This shows that the shapelet score has a high
+% dynamic range from night to night.
+
+We can notice some visible trend in the nightly overview. 
+Splitting the post-DP2 period at 2026 April 15, the average
+falls from $7.8\%$ over the $62$ nights from January to mid-April to $1.2\%$ over the $54$
+nights that follow, and the nightly median falls from $6.0\%$ to $0.4\%$. 
+This suggests a dramatic improvement in image quality after mid April 2026. 
+These improvement are likely attributed to image-quality engineering during that period. 
+What Figure~\ref{fig:nightly} also establishes is that the shapelet score responds on
+the timescales on which the optical system actually changes, and with enough contrast to
+separate good periods from bad ones.
+
 
 \subsection{Shapelet score versus moment score}
 \label{results:score_comparison}
@@ -910,6 +910,17 @@ non-Gaussianity of the PSF, so it is useful to compare them and check whether th
 the same features of the PSF. We match them per (visit, raft, band) over the DP2 epoch,
 for which the per-raft moment catalog is available, taking the median shapelet score of
 the PSFs in each raft. This is shown in Figure~\ref{fig:comparison}.
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=0.62\textwidth]{score_comparison.pdf}
+\end{center}
+\caption{Two-dimensional histogram of the shapelet score and the moment score, matched per
+(visit, raft) over the DP2 epoch, all bands pooled, on logarithmic axes. The greyscale shows
+the number of (visit, raft) pairs per bin on a logarithmic scale, and the Spearman rank
+correlation and the sample size are annotated.}
+\label{fig:comparison}
+\end{figure}
 
 We find that the two scores are strongly correlated, with a Spearman rank correlation of
 $\rho_{\rm s} = +0.923$ over the full matched sample, consistent across bands. 
@@ -926,17 +937,6 @@ The two scores are therefore close to interchangeable as rank-orderings of PSF a
 practice the moment score is cheaper, since the pipeline already computes the moments for
 every star, while the shapelet score is better behaved for strongly aberrated PSFs and
 provides the full coefficient vector for diagnostics.
-
-\begin{figure}[htbp]
-\begin{center}
-\includegraphics[width=0.62\textwidth]{score_comparison.pdf}
-\end{center}
-\caption{Two-dimensional histogram of the shapelet score and the moment score, matched per
-(visit, raft) over the DP2 epoch, all bands pooled, on logarithmic axes. The greyscale shows
-the number of (visit, raft) pairs per bin on a logarithmic scale, and the Spearman rank
-correlation and the sample size are annotated.}
-\label{fig:comparison}
-\end{figure}
 
 % ============================================================================
 \section{CONCLUSION}
