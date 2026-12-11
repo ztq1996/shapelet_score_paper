@@ -16,6 +16,9 @@
 \usepackage{xcolor}
 \usepackage[colorlinks=true, allcolors=blue]{hyperref}
 
+% --- PDF line numbers (drafting aid) -----------------------------------------
+\usepackage{lineno}
+
 \graphicspath{{fig/}}
 
 % SPIE templates often use \supit{...} for affiliation markers
@@ -34,8 +37,8 @@
 \newcommand{\ugrizy}{\ensuremath{ugrizy}}
 
 \begin{document}
-\title{Shapelet Score: An Optics-Sensitive Image Quality Metric for the
-Rubin Observatory}
+\linenumbers
+\title{Shapelet Score: An Optics-Sensitive Image Quality Metric for the Vera C. Rubin Observatory}
 
 % \maketitle moved below (after author/affiliation block) for SPIE class
 
@@ -315,7 +318,8 @@ the shapelet decomposition of the PSF. In Section~\ref{method:atm} we present tw
 atmospheric PSF simulations: a simple point-symmetric one, which shows that the odd-$m$
 shapelet coefficients are insensitive to the atmosphere and motivates the definition of the
 score in Section~\ref{method:shapelet_score}, and a realistic one, which verifies that the
-shapelet score of a realistic atmospheric PSF is negligible compared with the real data. In Section~\ref{method:moment_score} we define a
+shapelet score of a realistic atmospheric PSF is negligible compared with the real data. 
+In Section~\ref{method:moment_score} we define a
 complementary moment score that goes with the shapelet score, built from the third-order
 adaptive moments of the same stars. In Section~\ref{method:tiers} we reduce the score to
 four quality tiers, and validate those tiers directly against example PSF stamps.
