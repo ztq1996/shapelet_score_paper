@@ -95,13 +95,19 @@ The NSF-DOE Vera C. Rubin Observatory will carry out the Legacy Survey of Space 
 Camera (LSSTCam) on the 8.4\,m Simonyi Survey Telescope \cite{Ivezic2019}. Much of the
 science LSST will deliver rests on the quality of the images it takes. Photometry,
 astrometry and galaxy shape measurement are all carried out against a model of the point
-spread function (PSF) \cite{Bosch2018}, which for a ground-based telescope is a convolution
-of atmospheric PSF, the optical system, dome seeing and the detector. A more compact PSF
-directly increases the scientific return of a given exposure: the number density of
-galaxies whose shapes can be measured is set in large part by their size relative to the
-PSF \cite{Chang2013}, and a smaller PSF separates close pairs that would otherwise be
-blended into a single detection, which is a known source of bias in shear measurement
-\cite{Dawson2016, Nourbakhsh2022}. Conversely, a PSF that is poorly modelled leaks directly
+spread function (PSF) \cite{Bosch2018}, which for a ground-based telescope is a
+convolution of the atmospheric PSF, the optical system, dome seeing and the detector. By
+the atmospheric PSF we mean throughout the blurring contributed by turbulence in the
+atmosphere along the line of sight, the component that sets the delivered image size in
+good optical conditions. A more compact PSF directly increases the scientific return of a
+given exposure: the number density of galaxies whose shapes can be measured is set in
+large part by their size relative to the PSF \cite{Chang2013}, and a smaller PSF separates
+close pairs that would otherwise be blended into a single detection
+\cite{Dawson2016, Nourbakhsh2022}. We note that blending is not in itself a bias for shear
+estimators that measure the response of the blended light, such as metadetection and
+analytic shear calibration; what it does instead is make the redshift distribution of the
+measured object ambiguous and so complicate the interpretation of the measured shear
+\cite{MacCrann2022}. Conversely, a PSF that is poorly modelled leaks directly
 into galaxy shape measurements and hence into cosmological parameter constraints
 \cite{HirataSeljak2003, Mandelbaum2018, Jarvis2021, Zhang2023}, and is subject to a strict requirement by \cite{DESC_SRD}. 
 Delivering and monitoring a small and symmetric PSF across 
@@ -122,12 +128,15 @@ higher-order asymmetric aberrations from mirror figure error, hexapod misalignme
 incomplete AOS convergence \cite{Xin2015}. A compact, nearly round PSF can still be badly
 aberrated, and an aberration of this kind can sit undetected behind a reassuring FWHM.
 
-The second shortcoming is that an irregular PSF degrades measurements in its own right,
-whatever its size. The main reason is that an asymmetric PSF is harder to model. PSF
-models are interpolated across the focal plane from a finite number of stars using a basis
-of limited flexibility \cite{Jarvis2021}, so the higher-order, asymmetric structure of the
-profile is typically the part least well captured, and whatever the model misses is left
-behind as a residual. Those residuals then propagate into the catalog level measurements. 
+The second shortcoming is that an irregular PSF may degrade measurements in its own right,
+whatever its size. PSF models are built from a finite number of stars and interpolated
+across the focal plane \cite{Jarvis2021}, and whatever the model misses is left behind as
+a residual which propagates into the catalog-level measurements. Whether the modelling
+itself becomes harder as the PSF becomes more irregular is less clear: a pixel-basis model
+such as \textsc{Piff} need not care what the underlying profile looks like, so long as
+every feature of the PSF is sufficiently represented in the training sample. We therefore
+only note that the modelling \emph{might} degrade for a more complex PSF, and leave a
+direct test of PSF-model quality against the shapelet score to future work.
 Standard centroiding algorithms return a biased position in the presence of an asymmetric PSF
 \cite{Pier2003}, and more generally inaccuracies in the PSF model propagate directly into
 measured positions, with astrometry more sensitive to them than photometry is
@@ -149,8 +158,13 @@ We decompose each PSF into a polar shapelet basis, the Gauss-Laguerre eigenfunct
 the two-dimensional quantum harmonic oscillator
 \cite{Refregier2003, MasseyRefregier2005, BernsteinJarvis2002}, and propose the
 \emph{shapelet score}, defined as the fraction of the total shapelet power carried by the
-modes with odd spin $m$. Those modes vanish identically for any point-symmetric
-profile, so the score responds only to asymmetry in the image. We use a simple simulated
+modes with odd spin $m$. Those modes vanish identically for any point-symmetric profile,
+by which we mean a profile whose surface brightness satisfies $I(r,\theta) =
+I(r,\theta+\pi)$, so that rotating the image by $180^{\circ}$ about its centre leaves it
+unchanged. The score therefore responds only to asymmetry in the image. We use the word
+\emph{score} in the sense of a summary metric computed from a single image, not in the
+statistical sense of how well a model performs on held-out data: it is one dimensionless
+number per PSF that ranks PSFs by how asymmetric they are. We use a simple simulated
 population of point-symmetric atmospheric PSFs, spanning a realistic range of size,
 ellipticity and radial profile shape, to motivate the score, and a realistic simulation of
 the atmospheric turbulence at the Rubin site to verify that the score is insensitive to the
@@ -641,8 +655,11 @@ band in each epoch.
 \subsection{Dependence on PSF size}
 \label{results:fwhm}
 
-In this section we study a key property of the shapelet score, its independence from the
-PSF size. Three size metrics are available: the FWHM measured from the stacked PSF stamp
+In this section we study how the shapelet score depends on the PSF size. The score is
+close to independent of the \emph{total} delivered size, but that is not the whole result,
+and the more informative statement is which part of the size budget it responds to: the
+score rises with the optical contribution to the FWHM and falls with the atmospheric one.
+Three size metrics are available: the FWHM measured from the stacked PSF stamp
 itself, and two per-visit estimates from the active-optics system, the optical FWHM
 contribution (\texttt{aos\_fwhm}) and the atmospheric one (\texttt{donut\_blur\_fwhm}). In
 Figure~\ref{fig:fwhm} we show the scatter of the shapelet score against all three, for both
@@ -670,7 +687,9 @@ epoch, with a Spearman coefficient of $\rho_{\rm s} = -0.043$ in DP2 and a sligh
 post-DP2.
 The more important point is the vertical extent of the distribution. Knowing the FWHM of a 
 visit tells one almost nothing about whether its PSF is aberrated,
-and PSFs in the HIGH and VERY HIGH tiers are found at all seeing values.
+and PSFs in the HIGH and VERY HIGH tiers are found at all seeing values. We stress that
+this blindness to the total size is not the same as blindness to everything that
+contributes to it, as the next two metrics show.
 
 % We do note a real, if weak, effect in the post-DP2 panel, where the median score falls by a
 % factor of $2.6$ between $0.8\arcsec$ and $1.5\arcsec$. This is not a dilution of the score
@@ -935,7 +954,13 @@ findings are as follows.
         of an image-noise-only control and a factor of $39$--$48$ below the real $i$-band
         median, so the scores we measure come from genuine PSF asymmetry rather than from
         the atmosphere.
-  \item \textbf{The shapelet score is close to independent of PSF size.} We find no appreciable correlation with the measured FWHM in any band or epoch. However, the shapelet score correlates with AOS FWHM and anti-correlates with the atmospheric PSF. 
+  \item \textbf{The shapelet score is close to independent of the total PSF size, but not
+        of what makes it up.} We find no appreciable correlation with the measured FWHM in
+        any band or epoch. The score does, however, correlate with the optical contribution
+        to the FWHM (\texttt{aos\_fwhm}, $\rho_{\rm s} = +0.376$ and $+0.345$ in the two
+        epochs) and anti-correlate with the atmospheric contribution
+        (\texttt{donut\_blur\_fwhm}, $-0.292$ and $-0.496$), which is the behaviour we want
+        from a metric of the optical state. 
   \item \textbf{Agreeing with moment scores} The shapelet and third-order moment scores correlate at  $\rho_{\rm s} = +0.923$ over matched measurements, with a near-proportional relation
         $\smom \approx 3.2\,\sshape$ across all six bands.
   \item \textbf{The score tracks real optical aberration.} The shapelet score correlates with the optical aberration measured from the AOS corner sensors. Specifically, it correlates with the product of defocus and module of coma/trefoil; it also correlates with the field spread of coma and magnitude of trefoil moderately. 
